@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jason Richard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : site personnel, affirmé et chaleureux, dans l'esprit des portfolios Webflow / Awwwards qu'il aime
+   IDEA un plan de vol : l'aéronautique est son terrain, sa carrière est une trajectoire qui prend de l'altitude vers un prochain cap
+   PICTURE une trajectoire SVG pleine largeur, années en abscisse, responsabilité en altitude, l'avion pointé vers le cap suivant
+   COLOUR blanc pur, encre quasi noire, bandes pleine largeur bleu cobalt, accent orange balise ; nuit #0c0d12
+   TYPE Archivo étiré et très gras pour le nom et les titres, Inter pour le texte
+   LAYOUT nom géant sur toute la largeur, trajectoire dessous ; puis chapitres en deux colonnes (année collante / récit), bandes de couleur, contact en grand */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0d12);--ink:light-dark(#111216,#efefea);--mute:light-dark(#55575f,#a3a5ad);--line:light-dark(#e3e3e6,#262833);--soft:light-dark(#f3f4f8,#14161e);--blue:light-dark(#2337ff,#5a68ff);--blueink:#ffffff;--hot:light-dark(#ff5a1f,#ff7a45)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(44px,7vw,110px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.d{font-family:Archivo,'Arial Narrow',sans-serif;font-stretch:125%;font-weight:850;letter-spacing:-.02em;line-height:1.02;text-wrap:balance;margin:0}
+h2.d{font-size:clamp(26px,5vw,56px);text-transform:uppercase;hyphens:auto}
+h3{font-family:Archivo,sans-serif;font-stretch:110%;font-weight:750;font-size:22px;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 14px;max-width:66ch}
+.mute{color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);max-width:none;flex-wrap:wrap}
+.mono{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:20px;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;font-size:14.5px;font-weight:500;padding:10px 2px}
+nav a.l:hover,nav a.l:focus-visible{color:var(--blue)}
+.clock{font-size:13.5px;color:var(--mute);white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px;vertical-align:1px}
+.hero{padding-top:clamp(28px,5vw,64px);padding-bottom:0}
+.name{font-size:clamp(46px,13.2vw,196px);text-transform:uppercase;line-height:.88;letter-spacing:-.035em}
+.name span{display:block}
+.name span:last-child{color:var(--blue)}
+.lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);margin-top:clamp(22px,3vw,40px);align-items:end}
+.lead p{font-size:clamp(18px,1.9vw,23px);line-height:1.45;margin:0;max-width:34ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.chip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fig{position:relative;height:clamp(260px,32vw,400px);margin-top:clamp(18px,3vw,36px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:600 13.5px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.fig text.y{font:800 15px Archivo,sans-serif;font-stretch:120%;fill:var(--blue)}
+.fig text.s{font-weight:400;fill:var(--mute)}
+.trail{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.4s .2s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.trail{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+.blue{background:var(--blue);color:var(--blueink)}
+.blue .mute{color:color-mix(in srgb,#fff 78%,var(--blue))}
+.manifest{font-size:clamp(26px,3.6vw,46px);text-transform:none;font-stretch:112%;font-weight:750;max-width:24ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:28px;margin-top:clamp(30px,4vw,56px);border-top:1px solid color-mix(in srgb,#fff 35%,transparent);padding-top:24px}
+.stats b{display:block;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(36px,4.4vw,54px);line-height:1}
+.stats b{white-space:nowrap;margin-bottom:8px}
+.stats span{font-size:15px}
+.stats .ln{display:block;padding:5px 0;border-top:1px solid color-mix(in srgb,#fff 30%,transparent)}
+.stats .ln:first-of-type{border-top:0;padding-top:0}
+hr.rule{border:0;height:1px;margin:0 max(5vw,16px);background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.medal{position:absolute;top:16px;right:16px;width:40px;height:52px}
+.card{position:relative}
+.card.won h3,.card.won .tag{margin-right:46px}
+.stats b small{font-size:.4em;font-weight:800;letter-spacing:0}
+.chap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(18px,4vw,64px);padding-block:clamp(30px,4vw,56px);border-top:1px solid var(--line)}
+.chap:first-of-type{border-top:0}
+.when{position:sticky;top:84px;align-self:start}
+.when .yr{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(30px,3.6vw,46px);line-height:1;color:var(--blue);white-space:nowrap}
+.when .org{font-weight:600;margin-top:10px}
+.when .where{font-size:14.5px;color:var(--mute)}
+.story h3{font-size:clamp(22px,2.4vw,30px)}
+.took{background:var(--soft);border-radius:14px;padding:16px 18px;margin-top:18px;max-width:66ch}
+.took b{display:block;font-size:14px;color:var(--hot);margin-bottom:4px}
+ul.tick{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;max-width:66ch}
+ul.tick li{padding-left:22px;position:relative}
+ul.tick li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--blue)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.tr{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tr .tabs{display:flex;border-bottom:1px solid var(--line)}
+.tr button{flex:1;min-height:48px;font:600 15px Inter,sans-serif;background:none;color:var(--mute);border:0;cursor:pointer}
+.tr button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tr button:focus-visible{outline:3px solid var(--hot);outline-offset:-3px}
+.tr ol{margin:0;padding:8px 20px 14px;list-style:none}
+.tr li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.tr li:last-child{border-bottom:0}
+.tr .arrow{color:var(--hot);font-weight:700}
+.tr .k{opacity:.38;transition:opacity .3s}
+.tr .k.on{opacity:1;font-weight:600}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:clamp(30px,4vw,54px)}
+.pillars div{background:var(--bg);padding:clamp(20px,2.6vw,34px)}
+.pillars i{font-style:normal;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;color:var(--hot);font-size:15px;display:block;margin-bottom:10px}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(26px,3.5vw,48px)}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px;background:var(--bg);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--blue)}
+.card .meta{font-size:13.5px;color:var(--mute)}
+.card .tag{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);margin-bottom:6px}
+.card p{font-size:15.5px;margin:0}
+.card a{margin-top:auto;padding-top:10px;font-weight:600;font-size:15px;color:var(--blue)}
+.card.big{grid-column:span 2;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card.big .meta{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.card.big .tag{background:var(--hot);color:#fff}
+.aw{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.aw .t{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:750;font-size:clamp(18px,2vw,24px)}
+.aw .yr2{font-weight:600;white-space:nowrap;color:var(--blue)}
+.aw .by{color:var(--mute);font-size:15px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px;margin-top:28px}
+.edu div{border-top:2px solid var(--blue);padding-top:14px}
+.edu b{display:block;font-size:16.5px;line-height:1.35}
+.edu span{font-size:14.5px;color:var(--mute)}
+.creds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);margin-top:clamp(56px,7vw,96px);align-items:start}
+.creds h3{font-size:clamp(20px,2vw,26px);padding-bottom:12px;border-bottom:2px solid var(--ink);margin:0}
+.creds .edu{grid-template-columns:repeat(auto-fit,minmax(13em,1fr));margin-top:18px}
+.next h2{font-size:clamp(40px,7vw,96px)}
+.targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(26px,3.5vw,44px)}
+.targets div{border:1px solid color-mix(in srgb,#fff 40%,transparent);border-radius:18px;padding:22px}
+.targets h3{color:#fff}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--hot);color:#fff;font-weight:600;font-size:17px;text-decoration:none;margin-top:30px}
+.cta:hover,.cta:focus-visible{background:#fff;color:#111}
+footer .big{font-size:clamp(28px,7vw,112px);text-transform:uppercase;line-height:.9}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+@media(max-width:900px){.work{grid-template-columns:repeat(2,minmax(0,1fr))}.targets{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.lead,.split{grid-template-columns:minmax(0,1fr)}.facts{justify-content:flex-start}.chap{grid-template-columns:minmax(0,1fr)}.when{position:static}.pillars{grid-template-columns:minmax(0,1fr)}nav a.l.opt{display:none}}
+@media(max-width:860px){.creds{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){nav .wrap{gap:12px}nav a.l{font-size:14px}nav a.l.opt2{display:none}.chip{font-size:13.5px;padding:6px 12px}.stats{gap:20px}.card{padding:18px}}
+@media(max-width:600px){.work{grid-template-columns:minmax(0,1fr)}.card.big{grid-column:auto}.aw{grid-template-columns:minmax(0,1fr)}.aw{gap:2px}.tr li{grid-template-columns:minmax(0,1fr);gap:2px}.tr .arrow{display:none}.clock{display:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigation principale"><div class="wrap">
+  <a class="mono" href="#top">JR.</a>
+  <a class="l opt2" href="#histoire">Histoire</a>
+  <a class="l opt" href="#methode">Méthode</a>
+  <a class="l" href="#realisations">Réalisations</a>
+  <a class="l" href="#cap">Prochain cap</a>
+  <span class="clock"><span class="dot"></span>Toulouse · <span id="clk">--:--</span></span>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <h1 class="d name"><span>Jason</span><span>Richard</span></h1>
+  <div class="lead">
+    <p>Ingénieur de formation, manager par choix. Je fais passer l'IA et les programmes de transformation de l'idée à la production, en parlant aussi bien le langage des ingénieurs que celui des décideurs.</p>
+    <div class="facts">
+      <span class="chip on">Product Leadership IA &amp; Data</span>
+      <span class="chip">Direction de programme</span>
+      <span class="chip">Lean Six Sigma Black Belt</span>
+      <span class="chip">Toulouse · Hybride · Remote</span>
+      <span class="chip">Anglais courant</span>
+    </div>
+  </div>
+  <div class="fig" role="img" aria-label="Trajectoire de carrière de 2021 à aujourd'hui, de Mediamap à Accenture, en montée continue vers un prochain cap"><svg id="flight"></svg></div>
+</div></header>
+
+<section class="band blue"><div class="wrap">
+  <h2 class="d manifest">La valeur d'une stratégie se mesure à la qualité et à la rapidité de son exécution.</h2>
+  <div class="stats">
+    <div><b>5+ <small>ans</small></b><span class="ln">Aéronautique</span><span class="ln">Défense &amp; spatial</span><span class="ln">Offshore &amp; énergies</span></div>
+    <div><b>3 <small>publications IA</small></b><span class="ln">Conférence NAFEMS Multiphysics 2023</span><span class="ln">Tribune Le Monde, blog Binaire 2023</span><span class="ln">Tribune Le Monde, blog Binaire 2025</span></div>
+    <div><b>2 <small>titres</small></b><span class="ln">Champion européen OSINT, European Cybercup 2023</span><span class="ln">Vainqueur du CTF international Airbus 2022</span></div>
+    <div><b>2 <small>masters</small></b><span class="ln">Expert en Informatique &amp; Systèmes d'Information</span><span class="ln">Management stratégique &amp; financier</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="histoire"><div class="wrap">
+  <h2 class="d">L'histoire, chapitre par chapitre</h2>
+  <p class="mute" style="margin-top:14px">Un fil rouge : partir d'un problème réel, construire la solution, puis la faire adopter.</p>
+
+  <article class="chap">
+    <div class="when"><div class="yr">2020–22</div><div class="org">EPSI · Mediamap</div><div class="where">Bordeaux</div></div>
+    <div class="story">
+      <h3>Le goût d'inventer</h3>
+      <p>Tout commence par une habitude : voir un problème et imaginer le produit qui le règle. Trois années de suite, je monte sur le podium national du prix de l'innovation EPSI-WIS. Un estimateur solaire qui lit le toit d'une maison sur une image satellite. Une application qui aide les personnes atteintes de troubles de la mémoire à se souvenir de leur semaine. Une plateforme RH qui marie l'ikigai et l'IA pour guider chacun vers son métier.</p>
+      <p>En 2021, chez Mediamap, une startup bordelaise de vision par ordinateur pour le BTP, je passe à la pratique : préparation de données d'images, notamment pour un projet destiné au robot Spot de Boston Dynamics, et un prototype qui détecte en temps réel le port des équipements de protection sur les chantiers.</p>
+      <div class="took"><b>Ce que j'en ai gardé</b>Une idée ne vaut rien tant qu'elle ne tourne pas devant un utilisateur.</div>
+    </div>
+  </article>
+
+  <article class="chap">
+    <div class="when"><div class="yr">2021–24</div><div class="org">Airbus</div><div class="where">Toulouse · AI &amp; Data Science, Engineering R&amp;D</div></div>
+    <div class="story">
+      <h3>L'IA au cœur de l'ingénierie</h3>
+      <p>J'entre chez Airbus dans une équipe Méthodes &amp; Outils de l'ingénierie propulsion. Mon rôle : écouter les experts, traduire leurs irritants en cas d'usage IA et data, les prioriser selon l'impact, la faisabilité et la maturité technologique, puis concevoir, prototyper et accompagner les solutions jusqu'à leur validation en environnement industriel.</p>
+      <p>Un temps fort : un modèle hybride qui combine simulation multiphysique et intelligence artificielle pour la gestion thermique des piles à combustible hydrogène, présenté à la conférence internationale NAFEMS Multiphysics 2023.</p>
+      <ul class="tick">
+        <li>Cadrage de cas d'usage et contribution aux feuilles de route technologiques</li>
+        <li>Coordination d'experts métier, ingénieurs et data scientists</li>
+        <li>En parallèle : Master Expert en Informatique et Systèmes d'Information</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="chap">
+    <div class="when"><div class="yr">2022–23</div><div class="org">Airbus · Root-Me · FIC</div><div class="where">En marge du quotidien</div></div>
+    <div class="story">
+      <h3>Le chapitre cyber</h3>
+      <p>Fin 2022, Airbus organise avec Root-Me Pro un hackathon ouvert à tous ses employés européens, toutes filières confondues. Je fais partie des gagnants du « Root-Me if you can ».</p>
+      <p>Quelques mois d'entraînement plus tard, sur Root-Me Pro, TryHackMe et OZINT, l'équipe FOr3nS0C remporte la première place en OSINT à la European Cybercup 2023, organisée pendant le Forum International de la Cybersécurité, avec un beau classement en forensic.</p>
+      <div class="took"><b>Ce que j'en ai gardé</b>La méthode d'enquête : chercher vite, recouper, ne croire que ce qui est vérifié. Et la force d'une équipe soudée.</div>
+    </div>
+  </article>
+
+  <article class="chap">
+    <div class="when"><div class="yr">2024–26</div><div class="org">Airbus Defence and Space</div><div class="where">Toulouse · Business Innovation Management</div></div>
+    <div class="story">
+      <h3>De l'ingénieur au pilote</h3>
+      <p>Je passe côté business. Je pilote des programmes d'innovation autour de l'IA et des technologies émergentes : identification des besoins métiers critiques, structuration des initiatives, pilotage des experts jusqu'à la mise en œuvre.</p>
+      <p>J'y applique ma certification Lean Six Sigma Black Belt : outils internes et automatisations pour supprimer les lourdeurs administratives, refonte des méthodes de travail de l'équipe innovation. Côté open innovation, j'évalue des startups et structure des partenariats ciblés.</p>
+      <p>En parallèle, je complète mon profil d'ingénieur par le Mastère européen Management stratégique et financier des organisations : business plans, stratégie financière, management.</p>
+    </div>
+  </article>
+
+  <article class="chap">
+    <div class="when"><div class="yr">2026 →</div><div class="org">Accenture</div><div class="where">Toulouse · Hybride</div></div>
+    <div class="story">
+      <h3>Transformer à l'échelle</h3>
+      <p>Consultant Innovation &amp; Transformation IA, j'accompagne des directions métiers et techniques dans des programmes à fort impact, dans l'aéronautique, la défense, le spatial, l'offshore et les énergies.</p>
+      <ul class="tick">
+        <li>Cadrage et stratégie : opportunités, feuilles de route, alignement avec les enjeux business</li>
+        <li>Pilotage de bout en bout de projets IA, data et digital, de l'idéation à l'industrialisation</li>
+        <li>Ateliers décisionnels, fédération des équipes, négociation des priorités</li>
+        <li>Conduite du changement et mesure de la valeur créée</li>
+      </ul>
+    </div>
+  </article>
+</div></section>
+
+
+<hr class="rule">
+<section class="band" id="methode"><div class="wrap">
+  <div class="split">
+    <div>
+      <h2 class="d">Ma méthode : être bilingue</h2>
+      <p style="margin-top:16px">Les projets se bloquent rarement sur la technique. Ils se bloquent entre deux étages, quand l'ingénieur et le décideur ne parlent pas la même langue. Mon travail, c'est de traduire, d'arbitrer et de raccourcir les circuits pour que l'énergie des équipes aille à l'essentiel : concevoir, aligner, livrer.</p>
+      <p class="mute">Choisissez une langue, je traduis.</p>
+    </div>
+    <div class="tr">
+      <div class="tabs" role="group" aria-label="Langage">
+        <button id="b-eng" aria-pressed="true">Côté ingénieurs</button>
+        <button id="b-dir" aria-pressed="false">Côté direction</button>
+      </div>
+      <ol id="tr"></ol>
+    </div>
+  </div>
+  <div class="pillars">
+    <div><i>A</i><h3>Product Leadership IA &amp; Data</h3><p>Traduire les enjeux métiers en feuilles de route claires et piloter les équipes techniques de la conception à la mise en production.</p></div>
+    <div><i>B</i><h3>Direction de programme &amp; transformation</h3><p>Gouvernance agile de grands projets, simplification des processus en Lean Six Sigma et culture du résultat.</p></div>
+    <div><i>C</i><h3>Alignement stratégique &amp; arbitrage</h3><p>Prioriser les initiatives à forte valeur, négocier les compromis entre business et contraintes techniques, lever les blocages.</p></div>
+    <div><i>D</i><h3>Management par la confiance</h3><p>Fédérer des profils techniques exigeants en leur donnant un cap précis, de l'autonomie, et en levant leurs obstacles.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="realisations" style="background:var(--soft)"><div class="wrap">
+  <h2 class="d">Réalisations &amp; écrits</h2>
+  <div class="work" id="work"></div>
+
+  <div class="creds">
+  <div><h3>Distinctions</h3><div id="awards"></div></div>
+  <div><h3>Formation &amp; certifications</h3>
+  <div class="edu">
+    <div><b>Mastère européen Management stratégique et financier des organisations</b><span>ENACO · 2024–2026</span></div>
+    <div><b>Master Expert en Informatique et Système d'Information</b><span>EPSI · 2022–2024</span></div>
+    <div><b>Lean Six Sigma Black Belt</b><span>CSSC · 2023</span></div>
+    <div><b>Junior Cybersecurity Analyst</b><span>Cisco · 2023</span></div>
+    <div><b>TensorFlow Developer</b><span>DeepLearning.AI · 2022</span></div>
+  </div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div>
+    <h2 class="d">Ce qui m'anime en ce moment</h2>
+  </div>
+  <div>
+    <p>Je suis un créatif du business : imaginer de nouveaux modèles, redessiner un processus, trouver le chemin le plus court entre une idée et sa valeur.</p>
+    <p>Et je me forme en continu à ce qui change notre métier : les agents IA, les harness qui les orchestrent, l'outillage qui permet de passer d'une démo à un système fiable en production.</p>
+    <ul class="tick">
+      <li>Agents IA et architectures multi-agents</li>
+      <li>Harness, évaluation et industrialisation des LLM</li>
+      <li>Nouveaux modèles d'affaires portés par l'IA</li>
+      <li>Process redesign et automatisation</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band blue next" id="cap"><div class="wrap">
+  <h2 class="d">Le prochain cap</h2>
+  <p style="margin-top:18px;font-size:clamp(18px,1.8vw,21px);max-width:52ch">Je cherche un rôle où l'on me confie un produit IA ou un programme de transformation, avec la responsabilité de le mener jusqu'au résultat.</p>
+  <div class="targets">
+    <div><h3>Head of AI Product</h3><p class="mute">Porter la vision produit IA &amp; data, construire la feuille de route, piloter les équipes jusqu'à la production.</p></div>
+    <div><h3>Directeur de la transformation</h3><p class="mute">Conduire la transformation d'une organisation : aligner les directions, simplifier les processus, mesurer la valeur créée.</p></div>
+    <div><h3>Responsable innovation</h3><p class="mute">Imaginer et concevoir de nouveaux produits, de l'idée au lancement, en s'appuyant sur l'IA et l'écosystème startups.</p></div>
+  </div>
+  <a class="cta" href="https://www.linkedin.com/in/jason-richard/">Échangeons sur LinkedIn →</a>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p class="d big">Construisons<br>la suite.</p>
+  <div class="row">
+    <span>Jason Richard · Toulouse · linkedin.com/in/jason-richard</span>
+    <span>Ingénieur, stratège, et toujours en formation.</span>
+  </div>
+</div></footer>
+
+<script>
+{
+const steps=[
+  {y:2021,t:"Mediamap",s:"Computer vision"},
+  {y:2021.75,t:"Airbus",s:"AI & Data Science"},
+  {y:2022.85,t:"Vainqueur CTF Airbus",s:"Airbus × Root-Me"},
+  {y:2023.55,t:"Champion OSINT",s:"European Cybercup"},
+  {y:2024.7,t:"Airbus D&S",s:"Business Innovation Management"},
+  {y:2026.3,t:"Accenture",s:"Innovation & transformation IA"}
+];
+const svg=document.getElementById('flight');
+const plane='M0,-9 L4,-3 L18,2 L18,5 L4,2 L3,10 L7,13 L7,15 L0,13 L-7,15 L-7,13 L-3,10 L-4,2 L-18,5 L-18,2 L-4,-3 Z';
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight,narrow=W<560;
+  const L=narrow?14:30,R=narrow?40:110,T=24,B=narrow?30:40;
+  const x=y=>L+(y-2020.75)/(2027.1-2020.75)*(W-L-R);
+  const alt=i=>H-B-(i/(steps.length))*(H-B-T)*.95-10;
+  const pts=steps.map((s,i)=>[x(s.y),alt(i)]);
+  const end=[W-R+ (narrow?20:60),T+4];
+  const all=[[L,H-B],...pts];
+  let d=`M${all[0][0]},${all[0][1]}`;
+  for(let i=1;i<all.length;i++){const [a,b]=all[i-1],[c,e]=all[i],m=(a+c)/2;d+=` C${m},${b} ${m},${e} ${c},${e}`}
+  const last=pts[pts.length-1];
+  const nd=`M${last[0]},${last[1]} C${(last[0]+end[0])/2},${last[1]} ${(last[0]+end[0])/2},${end[1]} ${end[0]},${end[1]}`;
+  let g='';
+  for(let yr=2021;yr<=2026;yr++){if(narrow&&(yr-2021)%2)continue;const xx=x(yr);g+=`<line x1="${xx}" x2="${xx}" y1="${T}" y2="${H-B}" stroke="var(--line)"/><text class="s" x="${xx}" y="${H-B+24}" text-anchor="middle">${yr}</text>`}
+  g+=`<line x1="${L}" x2="${W}" y1="${H-B}" y2="${H-B}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  g+=`<path class="trail" d="${d}" fill="none" stroke="var(--blue)" stroke-width="${narrow?3:4}" stroke-linecap="round"/>`;
+  g+=`<path d="${nd}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>`;
+  pts.forEach(([px,py],i)=>{
+    const s=steps[i],up=i%2===0,ty=up?py-30:py+30;
+    g+=`<circle cx="${px}" cy="${py}" r="${narrow?5:7}" fill="var(--bg)" stroke="var(--blue)" stroke-width="3"/>`;
+    if(!narrow||i===1||i===3||i===steps.length-1){
+      const anchor=px<70?'start':(px>W-150?'end':'middle');
+      g+=`<text x="${px}" y="${ty}" text-anchor="${anchor}">${s.t}</text>`;
+      if(!narrow)g+=`<text class="s" x="${px}" y="${ty+17}" text-anchor="${anchor}">${s.s}</text>`;
+    }
+  });
+  const ang=Math.atan2(end[1]-last[1],end[0]-last[0])*180/Math.PI;
+  g+=`<g transform="translate(${end[0]},${end[1]}) rotate(${ang+90}) scale(${narrow?1:1.4})"><path d="${plane}" fill="var(--hot)"/></g>`;
+  g+=`<text x="${end[0]-(narrow?4:10)}" y="${end[1]+ (narrow?30:40)}" text-anchor="end" style="fill:var(--hot)">Prochain cap</text>`;
+  svg.innerHTML=g;
+  const tr=svg.querySelector('.trail');tr.style.setProperty('--len',Math.ceil(tr.getTotalLength()));
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+const pairs=[
+  ["Précision et rappel du modèle","Fiabilité de la décision prise sur cette base"],
+  ["Dette technique sur le pipeline","Coût et risque de maintenance dans 12 mois"],
+  ["Dérive des données en production","Risque que la valeur s'érode sans qu'on le voie"],
+  ["MVP sur un périmètre restreint","Preuve de valeur rapide avant d'investir"],
+  ["Industrialisation et MLOps","Passage de la démo au gain récurrent"]
+];
+const ol=document.getElementById('tr'),be=document.getElementById('b-eng'),bd=document.getElementById('b-dir');
+const render=side=>{
+  ol.innerHTML=pairs.map(p=>`<li><span class="k ${side===0?'on':''}">${p[0]}</span><span class="arrow">⇄</span><span class="k ${side===1?'on':''}">${p[1]}</span></li>`).join('');
+  be.setAttribute('aria-pressed',side===0);bd.setAttribute('aria-pressed',side===1);
+};
+be.addEventListener('click',()=>render(0));bd.addEventListener('click',()=>render(1));render(0);
+
+const work=[
+  {big:1,tag:"Publication scientifique",t:"Modèle hybride multiphysique et IA pour la gestion thermique des piles à hydrogène",m:"NAFEMS International Multiphysics Conference · nov. 2023",p:"Combiner la simulation physique et l'apprentissage automatique pour modéliser plus vite le comportement thermique d'une pile à combustible.",u:"https://www.nafems.org/events/nafems/2023/multiphysics-conference-2023/",l:"Voir la conférence"},
+  {tag:"Tribune",t:"2025 : l'année de l'intelligence artificielle en France ?",m:"Le Monde, blog Binaire · juil. 2025",p:"Regard sur la place de la France dans la course à l'IA.",u:"https://www.lemonde.fr/blog/binaire/2025/07/04/2025-lannee-de-lintelligence-artificielle-en-france/",l:"Lire l'article"},
+  {tag:"Tribune",t:"Une IA à la tête d'un pays : science-fiction ou réalité future ?",m:"Le Monde, blog Binaire · oct. 2023",p:"Une réflexion prospective sur l'IA et la décision publique.",u:"https://www.lemonde.fr/blog/binaire/2023/10/27/une-intelligence-artificielle-a-la-tete-dun-pays-science-fiction-ou-realite-future/",l:"Lire l'article"},
+  {tag:"Prototype IA",t:"Détection des EPI en temps réel",m:"Mediamap · 2021",p:"Vision par ordinateur qui vérifie par caméra le port des équipements de protection sur chantier."},
+  {tag:"Lean & automatisation",t:"Outils internes de pilotage",m:"Airbus Defence and Space · 2024–2026",p:"Automatisations et outils pour supprimer les lourdeurs administratives et fluidifier le pilotage des projets d'innovation."},
+  {medal:2,tag:"Concept · 2e au concours national",t:"Plateforme RH « ikigai + IA »",m:"Prix de l'innovation EPSI-WIS · 2022",p:"Recommande des métiers, des offres et des formations à partir des compétences et des envies de chacun."},
+  {medal:3,tag:"Concept · 3e au concours national",t:"Application d'aide à la mémoire",m:"Prix de l'innovation EPSI-WIS · 2021",p:"Rappels personnalisés, exercices cognitifs et gamification pour les personnes atteintes de troubles de la mémoire."},
+  {medal:2,tag:"Concept · 2e au concours national",t:"Estimateur solaire par image satellite",m:"Prix de l'innovation EPSI-WIS · 2020",p:"Mesure du toit par traitement d'image, estimation de production, coût et artisans agréés pour les aides de l'État."}
+];
+const medal=n=>{const c=n===2?['#e9ecf1','#9aa3b2','#5f6878']:['#f3c9a0','#c8783f','#7d4520'];return `<svg class="medal" viewBox="0 0 40 52" role="img" aria-label="Médaille, ${n}e place"><path d="M10 0h8l6 18h-8z" fill="#2337ff"/><path d="M30 0h-8l-6 18h8z" fill="#ff5a1f"/><circle cx="20" cy="34" r="16" fill="${c[1]}"/><circle cx="20" cy="34" r="12" fill="${c[0]}" stroke="${c[2]}" stroke-width="1.5"/><text x="20" y="39.5" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="15" fill="${c[2]}">${n}</text></svg>`};
+document.getElementById('work').innerHTML=work.map(w=>`<article class="card${w.big?' big':''}${w.medal?' won':''}">${w.medal?medal(w.medal):''}<span class="tag">${w.tag}</span><h3>${w.t}</h3><span class="meta">${w.m}</span><p>${w.p}</p>${w.u?`<a href="${w.u}">${w.l} →</a>`:''}</article>`).join('');
+
+const awards=[
+  ["avr. 2023","Champion européen en OSINT","European Cybercup, FIC · équipe FOr3nS0C"],
+  ["nov. 2022","Vainqueur du CTF international Airbus","Airbus × Root-Me Pro"]
+];
+document.getElementById('awards').innerHTML=awards.map(a=>`<div class="aw"><span class="yr2">${a[0]}</span><div><div class="t">${a[1]}</div><div class="by">${a[2]}</div></div></div>`).join('');
+
+
+const clk=document.getElementById('clk');
+const tick=()=>{try{clk.textContent=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).format(new Date())}catch(e){}};
+tick();setInterval(tick,30000);
+}
+</script>
+</body>
+</html>
