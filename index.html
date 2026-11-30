@@ -128,102 +128,108 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;m
 @media(max-width:860px){.creds{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:440px){nav .wrap{gap:12px}nav a.l{font-size:14px}nav a.l.opt2{display:none}.chip{font-size:13.5px;padding:6px 12px}.stats{gap:20px}.card{padding:18px}}
 @media(max-width:600px){.work{grid-template-columns:minmax(0,1fr)}.card.big{grid-column:auto}.aw{grid-template-columns:minmax(0,1fr)}.aw{gap:2px}.tr li{grid-template-columns:minmax(0,1fr);gap:2px}.tr .arrow{display:none}.clock{display:none}}
+.ctl{display:flex;gap:6px}
+.ib{min-width:44px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer;display:inline-grid;place-items:center}
+.ib:hover{border-color:var(--ink)}
+.ib:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media(max-width:400px){nav a.l.opt3{display:none}}
 </style>
 </head>
 <body>
 
 <nav aria-label="Navigation principale"><div class="wrap">
   <a class="mono" href="#top">JR.</a>
-  <a class="l opt2" href="#histoire">Histoire</a>
-  <a class="l opt" href="#methode">Méthode</a>
-  <a class="l" href="#realisations">Réalisations</a>
-  <a class="l" href="#cap">Prochain cap</a>
+  <a class="l opt2" href="#histoire" data-i="0">Histoire</a>
+  <a class="l opt" href="#methode" data-i="1">Méthode</a>
+  <a class="l opt3" href="#realisations" data-i="2">Réalisations</a>
+  <a class="l" href="#cap" data-i="3">Prochain cap</a>
   <span class="clock"><span class="dot"></span>Toulouse · <span id="clk">--:--</span></span>
+  <span class="ctl"><button class="ib" id="lang-btn" type="button" aria-label="Switch the site to English">EN</button><button class="ib" id="theme-btn" type="button" aria-label="Passer en mode sombre"></button></span>
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
   <h1 class="d name"><span>Jason</span><span>Richard</span></h1>
   <div class="lead">
-    <p>Ingénieur de formation, manager par choix. Je fais passer l'IA et les programmes de transformation de l'idée à la production, en parlant aussi bien le langage des ingénieurs que celui des décideurs.</p>
+    <p data-i="4">Ingénieur de formation, manager par choix. Je fais passer l'IA et les programmes de transformation de l'idée à la production, en parlant aussi bien le langage des ingénieurs que celui des décideurs.</p>
     <div class="facts">
-      <span class="chip on">Product Leadership IA &amp; Data</span>
-      <span class="chip">Direction de programme</span>
+      <span class="chip on" data-i="5">Product Leadership IA &amp; Data</span>
+      <span class="chip" data-i="7">Direction de programme</span>
       <span class="chip">Lean Six Sigma Black Belt</span>
-      <span class="chip">Toulouse · Hybride · Remote</span>
-      <span class="chip">Anglais courant</span>
+      <span class="chip" data-i="8">Toulouse · Hybride · Remote</span>
+      <span class="chip" data-i="9">Anglais courant</span>
     </div>
   </div>
   <div class="fig" role="img" aria-label="Trajectoire de carrière de 2021 à aujourd'hui, de Mediamap à Accenture, en montée continue vers un prochain cap"><svg id="flight"></svg></div>
 </div></header>
 
 <section class="band blue"><div class="wrap">
-  <h2 class="d manifest">La valeur d'une stratégie se mesure à la qualité et à la rapidité de son exécution.</h2>
+  <h2 class="d manifest" data-i="10">La valeur d'une stratégie se mesure à la qualité et à la rapidité de son exécution.</h2>
   <div class="stats">
-    <div><b>5+ <small>ans</small></b><span class="ln">Aéronautique</span><span class="ln">Défense &amp; spatial</span><span class="ln">Offshore &amp; énergies</span></div>
-    <div><b>3 <small>publications IA</small></b><span class="ln">Conférence NAFEMS Multiphysics 2023</span><span class="ln">Tribune Le Monde, blog Binaire 2023</span><span class="ln">Tribune Le Monde, blog Binaire 2025</span></div>
-    <div><b>2 <small>titres</small></b><span class="ln">Champion européen OSINT, European Cybercup 2023</span><span class="ln">Vainqueur du CTF international Airbus 2022</span></div>
-    <div><b>2 <small>masters</small></b><span class="ln">Expert en Informatique &amp; Systèmes d'Information</span><span class="ln">Management stratégique &amp; financier</span></div>
+    <div><b>5+ <small data-i="11">ans</small></b><span class="ln" data-i="14">Aéronautique</span><span class="ln" data-i="15">Défense &amp; spatial</span><span class="ln" data-i="16">Offshore &amp; énergies</span></div>
+    <div><b>3 <small data-i="12">publications IA</small></b><span class="ln" data-i="17">Conférence NAFEMS Multiphysics 2023</span><span class="ln" data-i="18">Tribune Le Monde, blog Binaire 2023</span><span class="ln" data-i="19">Tribune Le Monde, blog Binaire 2025</span></div>
+    <div><b>2 <small data-i="13">titres</small></b><span class="ln" data-i="20">Champion européen OSINT, European Cybercup 2023</span><span class="ln" data-i="21">Vainqueur du CTF international Airbus 2022</span></div>
+    <div><b>2 <small>masters</small></b><span class="ln" data-i="22">Expert en Informatique &amp; Systèmes d'Information</span><span class="ln" data-i="23">Management stratégique &amp; financier</span></div>
   </div>
 </div></section>
 
 <section class="band" id="histoire"><div class="wrap">
-  <h2 class="d">L'histoire, chapitre par chapitre</h2>
-  <p class="mute" style="margin-top:14px">Un fil rouge : partir d'un problème réel, construire la solution, puis la faire adopter.</p>
+  <h2 class="d" data-i="24">L'histoire, chapitre par chapitre</h2>
+  <p class="mute" style="margin-top:14px" data-i="25">Un fil rouge : partir d'un problème réel, construire la solution, puis la faire adopter.</p>
 
   <article class="chap">
     <div class="when"><div class="yr">2020–22</div><div class="org">EPSI · Mediamap</div><div class="where">Bordeaux</div></div>
     <div class="story">
-      <h3>Le goût d'inventer</h3>
-      <p>Tout commence par une habitude : voir un problème et imaginer le produit qui le règle. Trois années de suite, je monte sur le podium national du prix de l'innovation EPSI-WIS. Un estimateur solaire qui lit le toit d'une maison sur une image satellite. Une application qui aide les personnes atteintes de troubles de la mémoire à se souvenir de leur semaine. Une plateforme RH qui marie l'ikigai et l'IA pour guider chacun vers son métier.</p>
-      <p>En 2021, chez Mediamap, une startup bordelaise de vision par ordinateur pour le BTP, je passe à la pratique : préparation de données d'images, notamment pour un projet destiné au robot Spot de Boston Dynamics, et un prototype qui détecte en temps réel le port des équipements de protection sur les chantiers.</p>
-      <div class="took"><b>Ce que j'en ai gardé</b>Une idée ne vaut rien tant qu'elle ne tourne pas devant un utilisateur.</div>
+      <h3 data-i="26">Le goût d'inventer</h3>
+      <p data-i="27">Tout commence par une habitude : voir un problème et imaginer le produit qui le règle. Trois années de suite, je monte sur le podium national du prix de l'innovation EPSI-WIS. Un estimateur solaire qui lit le toit d'une maison sur une image satellite. Une application qui aide les personnes atteintes de troubles de la mémoire à se souvenir de leur semaine. Une plateforme RH qui marie l'ikigai et l'IA pour guider chacun vers son métier.</p>
+      <p data-i="28">En 2021, chez Mediamap, une startup bordelaise de vision par ordinateur pour le BTP, je passe à la pratique : préparation de données d'images, notamment pour un projet destiné au robot Spot de Boston Dynamics, et un prototype qui détecte en temps réel le port des équipements de protection sur les chantiers.</p>
+      <div class="took" data-i="29"><b>Ce que j'en ai gardé</b>Une idée ne vaut rien tant qu'elle ne tourne pas devant un utilisateur.</div>
     </div>
   </article>
 
   <article class="chap">
     <div class="when"><div class="yr">2021–24</div><div class="org">Airbus</div><div class="where">Toulouse · AI &amp; Data Science, Engineering R&amp;D</div></div>
     <div class="story">
-      <h3>L'IA au cœur de l'ingénierie</h3>
-      <p>J'entre chez Airbus dans une équipe Méthodes &amp; Outils de l'ingénierie propulsion. Mon rôle : écouter les experts, traduire leurs irritants en cas d'usage IA et data, les prioriser selon l'impact, la faisabilité et la maturité technologique, puis concevoir, prototyper et accompagner les solutions jusqu'à leur validation en environnement industriel.</p>
-      <p>Un temps fort : un modèle hybride qui combine simulation multiphysique et intelligence artificielle pour la gestion thermique des piles à combustible hydrogène, présenté à la conférence internationale NAFEMS Multiphysics 2023.</p>
+      <h3 data-i="30">L'IA au cœur de l'ingénierie</h3>
+      <p data-i="31">J'entre chez Airbus dans une équipe Méthodes &amp; Outils de l'ingénierie propulsion. Mon rôle : écouter les experts, traduire leurs irritants en cas d'usage IA et data, les prioriser selon l'impact, la faisabilité et la maturité technologique, puis concevoir, prototyper et accompagner les solutions jusqu'à leur validation en environnement industriel.</p>
+      <p data-i="32">Un temps fort : un modèle hybride qui combine simulation multiphysique et intelligence artificielle pour la gestion thermique des piles à combustible hydrogène, présenté à la conférence internationale NAFEMS Multiphysics 2023.</p>
       <ul class="tick">
-        <li>Cadrage de cas d'usage et contribution aux feuilles de route technologiques</li>
-        <li>Coordination d'experts métier, ingénieurs et data scientists</li>
-        <li>En parallèle : Master Expert en Informatique et Systèmes d'Information</li>
+        <li data-i="33">Cadrage de cas d'usage et contribution aux feuilles de route technologiques</li>
+        <li data-i="34">Coordination d'experts métier, ingénieurs et data scientists</li>
+        <li data-i="35">En parallèle : Master Expert en Informatique et Systèmes d'Information</li>
       </ul>
     </div>
   </article>
 
   <article class="chap">
-    <div class="when"><div class="yr">2022–23</div><div class="org">Airbus · Root-Me · FIC</div><div class="where">En marge du quotidien</div></div>
+    <div class="when"><div class="yr">2022–23</div><div class="org">Airbus · Root-Me · FIC</div><div class="where" data-i="36">En marge du quotidien</div></div>
     <div class="story">
-      <h3>Le chapitre cyber</h3>
-      <p>Fin 2022, Airbus organise avec Root-Me Pro un hackathon ouvert à tous ses employés européens, toutes filières confondues. Je fais partie des gagnants du « Root-Me if you can ».</p>
-      <p>Quelques mois d'entraînement plus tard, sur Root-Me Pro, TryHackMe et OZINT, l'équipe FOr3nS0C remporte la première place en OSINT à la European Cybercup 2023, organisée pendant le Forum International de la Cybersécurité, avec un beau classement en forensic.</p>
-      <div class="took"><b>Ce que j'en ai gardé</b>La méthode d'enquête : chercher vite, recouper, ne croire que ce qui est vérifié. Et la force d'une équipe soudée.</div>
+      <h3 data-i="37">Le chapitre cyber</h3>
+      <p data-i="38">Fin 2022, Airbus organise avec Root-Me Pro un hackathon ouvert à tous ses employés européens, toutes filières confondues. Je fais partie des gagnants du « Root-Me if you can ».</p>
+      <p data-i="39">Quelques mois d'entraînement plus tard, sur Root-Me Pro, TryHackMe et OZINT, l'équipe FOr3nS0C remporte la première place en OSINT à la European Cybercup 2023, organisée pendant le Forum International de la Cybersécurité, avec un beau classement en forensic.</p>
+      <div class="took" data-i="40"><b>Ce que j'en ai gardé</b>La méthode d'enquête : chercher vite, recouper, ne croire que ce qui est vérifié. Et la force d'une équipe soudée.</div>
     </div>
   </article>
 
   <article class="chap">
     <div class="when"><div class="yr">2024–26</div><div class="org">Airbus Defence and Space</div><div class="where">Toulouse · Business Innovation Management</div></div>
     <div class="story">
-      <h3>De l'ingénieur au pilote</h3>
-      <p>Je passe côté business. Je pilote des programmes d'innovation autour de l'IA et des technologies émergentes : identification des besoins métiers critiques, structuration des initiatives, pilotage des experts jusqu'à la mise en œuvre.</p>
-      <p>J'y applique ma certification Lean Six Sigma Black Belt : outils internes et automatisations pour supprimer les lourdeurs administratives, refonte des méthodes de travail de l'équipe innovation. Côté open innovation, j'évalue des startups et structure des partenariats ciblés.</p>
-      <p>En parallèle, je complète mon profil d'ingénieur par le Mastère européen Management stratégique et financier des organisations : business plans, stratégie financière, management.</p>
+      <h3 data-i="41">De l'ingénieur au pilote</h3>
+      <p data-i="42">Je passe côté business. Je pilote des programmes d'innovation autour de l'IA et des technologies émergentes : identification des besoins métiers critiques, structuration des initiatives, pilotage des experts jusqu'à la mise en œuvre.</p>
+      <p data-i="43">J'y applique ma certification Lean Six Sigma Black Belt : outils internes et automatisations pour supprimer les lourdeurs administratives, refonte des méthodes de travail de l'équipe innovation. Côté open innovation, j'évalue des startups et structure des partenariats ciblés.</p>
+      <p data-i="44">En parallèle, je complète mon profil d'ingénieur par le Mastère européen Management stratégique et financier des organisations : business plans, stratégie financière, management.</p>
     </div>
   </article>
 
   <article class="chap">
-    <div class="when"><div class="yr">2026 →</div><div class="org">Accenture</div><div class="where">Toulouse · Hybride</div></div>
+    <div class="when"><div class="yr">2026 →</div><div class="org">Accenture</div><div class="where" data-i="45">Toulouse · Hybride</div></div>
     <div class="story">
-      <h3>Transformer à l'échelle</h3>
-      <p>Consultant Innovation &amp; Transformation IA, j'accompagne des directions métiers et techniques dans des programmes à fort impact, dans l'aéronautique, la défense, le spatial, l'offshore et les énergies.</p>
+      <h3 data-i="46">Transformer à l'échelle</h3>
+      <p data-i="47">Consultant Innovation &amp; Transformation IA, j'accompagne des directions métiers et techniques dans des programmes à fort impact, dans l'aéronautique, la défense, le spatial, l'offshore et les énergies.</p>
       <ul class="tick">
-        <li>Cadrage et stratégie : opportunités, feuilles de route, alignement avec les enjeux business</li>
-        <li>Pilotage de bout en bout de projets IA, data et digital, de l'idéation à l'industrialisation</li>
-        <li>Ateliers décisionnels, fédération des équipes, négociation des priorités</li>
-        <li>Conduite du changement et mesure de la valeur créée</li>
+        <li data-i="48">Cadrage et stratégie : opportunités, feuilles de route, alignement avec les enjeux business</li>
+        <li data-i="49">Pilotage de bout en bout de projets IA, data et digital, de l'idéation à l'industrialisation</li>
+        <li data-i="50">Ateliers décisionnels, fédération des équipes, négociation des priorités</li>
+        <li data-i="51">Conduite du changement et mesure de la valeur créée</li>
       </ul>
     </div>
   </article>
@@ -234,36 +240,36 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;m
 <section class="band" id="methode"><div class="wrap">
   <div class="split">
     <div>
-      <h2 class="d">Ma méthode : être bilingue</h2>
-      <p style="margin-top:16px">Les projets se bloquent rarement sur la technique. Ils se bloquent entre deux étages, quand l'ingénieur et le décideur ne parlent pas la même langue. Mon travail, c'est de traduire, d'arbitrer et de raccourcir les circuits pour que l'énergie des équipes aille à l'essentiel : concevoir, aligner, livrer.</p>
-      <p class="mute">Choisissez une langue, je traduis.</p>
+      <h2 class="d" data-i="52">Ma méthode : être bilingue</h2>
+      <p style="margin-top:16px" data-i="53">Les projets se bloquent rarement sur la technique. Ils se bloquent entre deux étages, quand l'ingénieur et le décideur ne parlent pas la même langue. Mon travail, c'est de traduire, d'arbitrer et de raccourcir les circuits pour que l'énergie des équipes aille à l'essentiel : concevoir, aligner, livrer.</p>
+      <p class="mute" data-i="54">Choisissez une langue, je traduis.</p>
     </div>
     <div class="tr">
       <div class="tabs" role="group" aria-label="Langage">
-        <button id="b-eng" aria-pressed="true">Côté ingénieurs</button>
-        <button id="b-dir" aria-pressed="false">Côté direction</button>
+        <button id="b-eng" aria-pressed="true" data-i="55">Côté ingénieurs</button>
+        <button id="b-dir" aria-pressed="false" data-i="56">Côté direction</button>
       </div>
       <ol id="tr"></ol>
     </div>
   </div>
   <div class="pillars">
-    <div><i>A</i><h3>Product Leadership IA &amp; Data</h3><p>Traduire les enjeux métiers en feuilles de route claires et piloter les équipes techniques de la conception à la mise en production.</p></div>
-    <div><i>B</i><h3>Direction de programme &amp; transformation</h3><p>Gouvernance agile de grands projets, simplification des processus en Lean Six Sigma et culture du résultat.</p></div>
-    <div><i>C</i><h3>Alignement stratégique &amp; arbitrage</h3><p>Prioriser les initiatives à forte valeur, négocier les compromis entre business et contraintes techniques, lever les blocages.</p></div>
-    <div><i>D</i><h3>Management par la confiance</h3><p>Fédérer des profils techniques exigeants en leur donnant un cap précis, de l'autonomie, et en levant leurs obstacles.</p></div>
+    <div><i>A</i><h3 data-i="6">Product Leadership IA &amp; Data</h3><p data-i="60">Traduire les enjeux métiers en feuilles de route claires et piloter les équipes techniques de la conception à la mise en production.</p></div>
+    <div><i>B</i><h3 data-i="57">Direction de programme &amp; transformation</h3><p data-i="61">Gouvernance agile de grands projets, simplification des processus en Lean Six Sigma et culture du résultat.</p></div>
+    <div><i>C</i><h3 data-i="58">Alignement stratégique &amp; arbitrage</h3><p data-i="62">Prioriser les initiatives à forte valeur, négocier les compromis entre business et contraintes techniques, lever les blocages.</p></div>
+    <div><i>D</i><h3 data-i="59">Management par la confiance</h3><p data-i="63">Fédérer des profils techniques exigeants en leur donnant un cap précis, de l'autonomie, et en levant leurs obstacles.</p></div>
   </div>
 </div></section>
 
 <section class="band" id="realisations" style="background:var(--soft)"><div class="wrap">
-  <h2 class="d">Réalisations &amp; écrits</h2>
+  <h2 class="d" data-i="64">Réalisations &amp; écrits</h2>
   <div class="work" id="work"></div>
 
   <div class="creds">
-  <div><h3>Distinctions</h3><div id="awards"></div></div>
-  <div><h3>Formation &amp; certifications</h3>
+  <div><h3 data-i="65">Distinctions</h3><div id="awards"></div></div>
+  <div><h3 data-i="66">Formation &amp; certifications</h3>
   <div class="edu">
-    <div><b>Mastère européen Management stratégique et financier des organisations</b><span>ENACO · 2024–2026</span></div>
-    <div><b>Master Expert en Informatique et Système d'Information</b><span>EPSI · 2022–2024</span></div>
+    <div><b data-i="67">Mastère européen Management stratégique et financier des organisations</b><span>ENACO · 2024–2026</span></div>
+    <div><b data-i="68">Master Expert en Informatique et Système d'Information</b><span>EPSI · 2022–2024</span></div>
     <div><b>Lean Six Sigma Black Belt</b><span>CSSC · 2023</span></div>
     <div><b>Junior Cybersecurity Analyst</b><span>Cisco · 2023</span></div>
     <div><b>TensorFlow Developer</b><span>DeepLearning.AI · 2022</span></div>
@@ -273,58 +279,69 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;m
 
 <section class="band"><div class="wrap split">
   <div>
-    <h2 class="d">Ce qui m'anime en ce moment</h2>
+    <h2 class="d" data-i="69">Ce qui m'anime en ce moment</h2>
   </div>
   <div>
-    <p>Je suis un créatif du business : imaginer de nouveaux modèles, redessiner un processus, trouver le chemin le plus court entre une idée et sa valeur.</p>
-    <p>Et je me forme en continu à ce qui change notre métier : les agents IA, les harness qui les orchestrent, l'outillage qui permet de passer d'une démo à un système fiable en production.</p>
+    <p data-i="70">Je suis un créatif du business : imaginer de nouveaux modèles, redessiner un processus, trouver le chemin le plus court entre une idée et sa valeur.</p>
+    <p data-i="71">Et je me forme en continu à ce qui change notre métier : les agents IA, les harness qui les orchestrent, l'outillage qui permet de passer d'une démo à un système fiable en production.</p>
     <ul class="tick">
-      <li>Agents IA et architectures multi-agents</li>
-      <li>Harness, évaluation et industrialisation des LLM</li>
-      <li>Nouveaux modèles d'affaires portés par l'IA</li>
-      <li>Process redesign et automatisation</li>
+      <li data-i="72">Agents IA et architectures multi-agents</li>
+      <li data-i="73">Harness, évaluation et industrialisation des LLM</li>
+      <li data-i="74">Nouveaux modèles d'affaires portés par l'IA</li>
+      <li data-i="75">Process redesign et automatisation</li>
     </ul>
   </div>
 </div></section>
 
 <section class="band blue next" id="cap"><div class="wrap">
-  <h2 class="d">Le prochain cap</h2>
-  <p style="margin-top:18px;font-size:clamp(18px,1.8vw,21px);max-width:52ch">Je cherche un rôle où l'on me confie un produit IA ou un programme de transformation, avec la responsabilité de le mener jusqu'au résultat.</p>
+  <h2 class="d" data-i="76">Le prochain cap</h2>
+  <p style="margin-top:18px;font-size:clamp(18px,1.8vw,21px);max-width:52ch" data-i="77">Je cherche un rôle où l'on me confie un produit IA ou un programme de transformation, avec la responsabilité de le mener jusqu'au résultat.</p>
   <div class="targets">
-    <div><h3>Head of AI Product</h3><p class="mute">Porter la vision produit IA &amp; data, construire la feuille de route, piloter les équipes jusqu'à la production.</p></div>
-    <div><h3>Directeur de la transformation</h3><p class="mute">Conduire la transformation d'une organisation : aligner les directions, simplifier les processus, mesurer la valeur créée.</p></div>
-    <div><h3>Responsable innovation</h3><p class="mute">Imaginer et concevoir de nouveaux produits, de l'idée au lancement, en s'appuyant sur l'IA et l'écosystème startups.</p></div>
+    <div><h3>Head of AI Product</h3><p class="mute" data-i="78">Porter la vision produit IA &amp; data, construire la feuille de route, piloter les équipes jusqu'à la production.</p></div>
+    <div><h3 data-i="79">Directeur de la transformation</h3><p class="mute" data-i="80">Conduire la transformation d'une organisation : aligner les directions, simplifier les processus, mesurer la valeur créée.</p></div>
+    <div><h3 data-i="81">Responsable innovation</h3><p class="mute" data-i="82">Imaginer et concevoir de nouveaux produits, de l'idée au lancement, en s'appuyant sur l'IA et l'écosystème startups.</p></div>
   </div>
-  <a class="cta" href="https://www.linkedin.com/in/jason-richard/">Échangeons sur LinkedIn →</a>
+  <a class="cta" href="https://www.linkedin.com/in/jason-richard/" data-i="83">Échangeons sur LinkedIn →</a>
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <p class="d big">Construisons<br>la suite.</p>
+  <p class="d big" data-i="84">Construisons<br>la suite.</p>
   <div class="row">
     <span>Jason Richard · Toulouse · linkedin.com/in/jason-richard</span>
-    <span>Ingénieur, stratège, et toujours en formation.</span>
+    <span data-i="85">Ingénieur, stratège, et toujours en formation.</span>
   </div>
 </div></footer>
 
 <script>
 {
+const EN=["Story", "Approach", "Work", "What's next", "Engineer by training, manager by choice. I take AI and transformation programmes from idea to production, speaking the language of engineers as fluently as that of decision-makers.", "AI &amp; Data Product Leadership", "AI &amp; Data Product Leadership", "Programme leadership", "Toulouse · Hybrid · Remote", "Fluent English", "A strategy is only worth the quality and speed of its execution.", "years", "AI papers", "titles", "Aeronautics", "Defence &amp; space", "Offshore &amp; energy", "NAFEMS Multiphysics Conference 2023", "Op-ed, Le Monde Binaire blog 2023", "Op-ed, Le Monde Binaire blog 2025", "European OSINT champion, European Cybercup 2023", "Winner, Airbus international CTF 2022", "Expert in Computer Science &amp; Information Systems", "Strategic &amp; Financial Management", "The story, chapter by chapter", "One common thread: start from a real problem, build the solution, then get people to adopt it.", "A taste for inventing", "It starts with a habit: spotting a problem and imagining the product that solves it. Three years running, I made the podium of the EPSI-WIS national innovation prize. A solar estimator that reads a house's roof from a satellite image. An app that helps people with memory loss remember their week. An HR platform that combines ikigai and AI to guide people towards the right job.", "In 2021, at Mediamap, a Bordeaux computer-vision start-up serving the construction industry, I put it into practice: image data preparation, including for a project built for Boston Dynamics' Spot robot, and a prototype that detects in real time whether workers wear their protective equipment on site.", "<b>What I kept</b>An idea is worth nothing until it runs in front of a user.", "AI at the heart of engineering", "I joined Airbus in a Methods &amp; Tools team within propulsion engineering. My role: listen to the experts, turn their pain points into AI and data use cases, prioritise them by impact, feasibility and technology maturity, then design, prototype and support the solutions through to validation in an industrial environment.", "A highlight: a hybrid model combining multiphysics simulation and artificial intelligence for the thermal management of hydrogen fuel cells, presented at the NAFEMS International Multiphysics Conference 2023.", "Use-case scoping and contribution to technology roadmaps", "Coordinating domain experts, engineers and data scientists", "In parallel: Master's degree, Expert in Computer Science and Information Systems", "Alongside the day job", "The cyber chapter", "In late 2022, Airbus and Root-Me Pro ran a hackathon open to all of its European employees, across every discipline. I was among the winners of “Root-Me if you can”.", "A few months of training later, on Root-Me Pro, TryHackMe and OZINT, team FOr3nS0C took first place in OSINT at the European Cybercup 2023, held during the International Cybersecurity Forum (FIC), with a strong ranking in forensics.", "<b>What I kept</b>The investigator's method: search fast, cross-check, trust only what is verified. And the strength of a tight-knit team.", "From engineer to leader", "I moved to the business side, leading innovation programmes around AI and emerging technologies: identifying critical business needs, structuring initiatives, steering experts all the way to delivery.", "I put my Lean Six Sigma Black Belt to work: internal tools and automations to cut administrative overhead, and a redesign of the innovation team's ways of working. On the open-innovation side, I assess start-ups and set up targeted partnerships.", "In parallel, I complemented my engineering background with a European Master's in Strategic and Financial Management of Organisations: business plans, financial strategy, management.", "Toulouse · Hybrid", "Transforming at scale", "As an AI Innovation &amp; Transformation Consultant, I support business and technical leadership teams on high-impact programmes across aeronautics, defence, space, offshore and energy.", "Scoping and strategy: opportunities, roadmaps, alignment with business priorities", "End-to-end delivery of AI, data and digital projects, from ideation to industrialisation", "Decision workshops, bringing teams together, negotiating priorities", "Change management and measuring the value created", "My approach: being bilingual", "Projects rarely stall on technology. They stall between floors, when engineers and decision-makers don't speak the same language. My job is to translate, arbitrate and shorten the loops so the team's energy goes where it matters: design, align, deliver.", "Pick a language, I'll translate.", "Engineering view", "Leadership view", "Programme leadership &amp; transformation", "Strategic alignment &amp; trade-offs", "Leading through trust", "Turning business challenges into clear roadmaps and leading technical teams from design to production.", "Agile governance of large projects, Lean Six Sigma process simplification and a results-driven culture.", "Prioritising high-value initiatives, negotiating trade-offs between business needs and technical constraints, removing roadblocks.", "Uniting demanding technical profiles by giving them a clear direction and autonomy, and clearing their obstacles.", "Work &amp; writing", "Awards", "Education &amp; certifications", "European Master's, Strategic and Financial Management of Organisations", "Master's, Expert in Computer Science and Information Systems", "What drives me right now", "I'm a business creative: imagining new models, redesigning a process, finding the shortest path between an idea and its value.", "And I keep learning what is changing our work: AI agents, the harnesses that orchestrate them, and the tooling that takes you from a demo to a reliable production system.", "AI agents and multi-agent architectures", "Harnesses, evaluation and LLM industrialisation", "New AI-driven business models", "Process redesign and automation", "What's next", "I'm looking for a role where I'm entrusted with an AI product or a transformation programme, and accountable for taking it all the way to results.", "Own the AI &amp; data product vision, build the roadmap, lead teams all the way to production.", "Transformation Director", "Drive an organisation's transformation: align leadership, simplify processes, measure the value created.", "Head of Innovation", "Imagine and design new products, from idea to launch, drawing on AI and the start-up ecosystem.", "Let's talk on LinkedIn →", "Let's build<br>what's next.", "Engineer, strategist, and always learning."];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const root=document.documentElement;
+const nodes=[...document.querySelectorAll('[data-i]')];
+const FR=nodes.map(n=>n.innerHTML);
+let lang=store.get('jr-lang')||((navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en');
+const t=(fr,en)=>lang==='en'?en:fr;
+
 const steps=[
-  {y:2021,t:"Mediamap",s:"Computer vision"},
-  {y:2021.75,t:"Airbus",s:"AI & Data Science"},
-  {y:2022.85,t:"Vainqueur CTF Airbus",s:"Airbus × Root-Me"},
-  {y:2023.55,t:"Champion OSINT",s:"European Cybercup"},
-  {y:2024.7,t:"Airbus D&S",s:"Business Innovation Management"},
-  {y:2026.3,t:"Accenture",s:"Innovation & transformation IA"}
+  {y:2021,t:["Mediamap","Mediamap"],s:["Computer vision","Computer vision"]},
+  {y:2021.75,up:1,t:["Airbus","Airbus"],s:["AI & Data Science","AI & Data Science"]},
+  {y:2022.85,a:"end",dx:-4,t:["Vainqueur CTF Airbus","Airbus CTF winner"],s:["Airbus × Root-Me","Airbus × Root-Me"]},
+  {y:2023.55,a:"start",dx:4,t:["Champion OSINT","OSINT champion"],s:["European Cybercup","European Cybercup"]},
+  {y:2024.7,t:["Airbus D&S","Airbus D&S"],s:["Business Innovation Management","Business Innovation Management"]},
+  {y:2026.3,t:["Accenture","Accenture"],s:["Innovation & transformation IA","AI innovation & transformation"]}
 ];
-const svg=document.getElementById('flight');
+const L2=a=>lang==='en'?a[1]:a[0];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=document.getElementById('flight');let drawn=false;setTimeout(()=>{drawn=true},2800);
 const plane='M0,-9 L4,-3 L18,2 L18,5 L4,2 L3,10 L7,13 L7,15 L0,13 L-7,15 L-7,13 L-3,10 L-4,2 L-18,5 L-18,2 L-4,-3 Z';
 const draw=()=>{
   const W=svg.clientWidth,H=svg.clientHeight,narrow=W<560;
+  if(!W||!H)return;
   const L=narrow?14:30,R=narrow?40:110,T=24,B=narrow?30:40;
   const x=y=>L+(y-2020.75)/(2027.1-2020.75)*(W-L-R);
   const alt=i=>H-B-(i/(steps.length))*(H-B-T)*.95-10;
   const pts=steps.map((s,i)=>[x(s.y),alt(i)]);
-  const end=[W-R+ (narrow?20:60),T+4];
+  const end=[W-R+(narrow?20:60),T+4];
   const all=[[L,H-B],...pts];
   let d=`M${all[0][0]},${all[0][1]}`;
   for(let i=1;i<all.length;i++){const [a,b]=all[i-1],[c,e]=all[i],m=(a+c)/2;d+=` C${m},${b} ${m},${e} ${c},${e}`}
@@ -333,62 +350,100 @@ const draw=()=>{
   let g='';
   for(let yr=2021;yr<=2026;yr++){if(narrow&&(yr-2021)%2)continue;const xx=x(yr);g+=`<line x1="${xx}" x2="${xx}" y1="${T}" y2="${H-B}" stroke="var(--line)"/><text class="s" x="${xx}" y="${H-B+24}" text-anchor="middle">${yr}</text>`}
   g+=`<line x1="${L}" x2="${W}" y1="${H-B}" y2="${H-B}" stroke="var(--ink)" stroke-width="1.5"/>`;
-  g+=`<path class="trail" d="${d}" fill="none" stroke="var(--blue)" stroke-width="${narrow?3:4}" stroke-linecap="round"/>`;
+  g+=`<path class="${drawn?'':'trail'}" d="${d}" fill="none" stroke="var(--blue)" stroke-width="${narrow?3:4}" stroke-linecap="round"/>`;
   g+=`<path d="${nd}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>`;
   pts.forEach(([px,py],i)=>{
-    const s=steps[i],up=i%2===0,ty=up?py-30:py+30;
+    const s=steps[i],up=(!narrow&&s.up)||i%2===0,ty=up?py-30:py+30;
     g+=`<circle cx="${px}" cy="${py}" r="${narrow?5:7}" fill="var(--bg)" stroke="var(--blue)" stroke-width="3"/>`;
     if(!narrow||i===1||i===3||i===steps.length-1){
-      const anchor=px<70?'start':(px>W-150?'end':'middle');
-      g+=`<text x="${px}" y="${ty}" text-anchor="${anchor}">${s.t}</text>`;
-      if(!narrow)g+=`<text class="s" x="${px}" y="${ty+17}" text-anchor="${anchor}">${s.s}</text>`;
+      const anchor=(!narrow&&s.a)?s.a:(px<70?'start':(px>W-150?'end':'middle'));const lx=px+((!narrow&&s.dx)||0);
+      g+=`<text x="${lx}" y="${ty}" text-anchor="${anchor}">${esc(L2(s.t))}</text>`;
+      if(!narrow)g+=`<text class="s" x="${lx}" y="${ty+17}" text-anchor="${anchor}">${esc(L2(s.s))}</text>`;
     }
   });
   const ang=Math.atan2(end[1]-last[1],end[0]-last[0])*180/Math.PI;
   g+=`<g transform="translate(${end[0]},${end[1]}) rotate(${ang+90}) scale(${narrow?1:1.4})"><path d="${plane}" fill="var(--hot)"/></g>`;
-  g+=`<text x="${end[0]-(narrow?4:10)}" y="${end[1]+ (narrow?30:40)}" text-anchor="end" style="fill:var(--hot)">Prochain cap</text>`;
+  g+=`<text x="${end[0]-(narrow?4:10)}" y="${end[1]+(narrow?30:40)}" text-anchor="end" style="fill:var(--hot)">${t('Prochain cap',"What's next")}</text>`;
   svg.innerHTML=g;
-  const tr=svg.querySelector('.trail');tr.style.setProperty('--len',Math.ceil(tr.getTotalLength()));
+  const tr=svg.querySelector('.trail');if(tr)tr.style.setProperty('--len',Math.ceil(tr.getTotalLength()));
 };
 const ro=new ResizeObserver(draw);ro.observe(svg);
 
 const pairs=[
-  ["Précision et rappel du modèle","Fiabilité de la décision prise sur cette base"],
-  ["Dette technique sur le pipeline","Coût et risque de maintenance dans 12 mois"],
-  ["Dérive des données en production","Risque que la valeur s'érode sans qu'on le voie"],
-  ["MVP sur un périmètre restreint","Preuve de valeur rapide avant d'investir"],
-  ["Industrialisation et MLOps","Passage de la démo au gain récurrent"]
+  [["Précision et rappel du modèle","Fiabilité de la décision prise sur cette base"],["Model precision and recall","Reliability of the decision built on it"]],
+  [["Dette technique sur le pipeline","Coût et risque de maintenance dans 12 mois"],["Technical debt in the pipeline","Maintenance cost and risk 12 months out"]],
+  [["Dérive des données en production","Risque que la valeur s'érode sans qu'on le voie"],["Data drift in production","Risk of value eroding unnoticed"]],
+  [["MVP sur un périmètre restreint","Preuve de valeur rapide avant d'investir"],["MVP on a narrow scope","Fast proof of value before investing"]],
+  [["Industrialisation et MLOps","Passage de la démo au gain récurrent"],["Industrialisation and MLOps","From demo to recurring gains"]]
 ];
 const ol=document.getElementById('tr'),be=document.getElementById('b-eng'),bd=document.getElementById('b-dir');
-const render=side=>{
-  ol.innerHTML=pairs.map(p=>`<li><span class="k ${side===0?'on':''}">${p[0]}</span><span class="arrow">⇄</span><span class="k ${side===1?'on':''}">${p[1]}</span></li>`).join('');
+let side=0;
+const renderTr=()=>{
+  ol.innerHTML=pairs.map(p=>{const q=L2(p);return `<li><span class="k ${side===0?'on':''}">${esc(q[0])}</span><span class="arrow">⇄</span><span class="k ${side===1?'on':''}">${esc(q[1])}</span></li>`}).join('');
   be.setAttribute('aria-pressed',side===0);bd.setAttribute('aria-pressed',side===1);
 };
-be.addEventListener('click',()=>render(0));bd.addEventListener('click',()=>render(1));render(0);
+be.addEventListener('click',()=>{side=0;renderTr()});bd.addEventListener('click',()=>{side=1;renderTr()});
 
 const work=[
-  {big:1,tag:"Publication scientifique",t:"Modèle hybride multiphysique et IA pour la gestion thermique des piles à hydrogène",m:"NAFEMS International Multiphysics Conference · nov. 2023",p:"Combiner la simulation physique et l'apprentissage automatique pour modéliser plus vite le comportement thermique d'une pile à combustible.",u:"https://www.nafems.org/events/nafems/2023/multiphysics-conference-2023/",l:"Voir la conférence"},
-  {tag:"Tribune",t:"2025 : l'année de l'intelligence artificielle en France ?",m:"Le Monde, blog Binaire · juil. 2025",p:"Regard sur la place de la France dans la course à l'IA.",u:"https://www.lemonde.fr/blog/binaire/2025/07/04/2025-lannee-de-lintelligence-artificielle-en-france/",l:"Lire l'article"},
-  {tag:"Tribune",t:"Une IA à la tête d'un pays : science-fiction ou réalité future ?",m:"Le Monde, blog Binaire · oct. 2023",p:"Une réflexion prospective sur l'IA et la décision publique.",u:"https://www.lemonde.fr/blog/binaire/2023/10/27/une-intelligence-artificielle-a-la-tete-dun-pays-science-fiction-ou-realite-future/",l:"Lire l'article"},
-  {tag:"Prototype IA",t:"Détection des EPI en temps réel",m:"Mediamap · 2021",p:"Vision par ordinateur qui vérifie par caméra le port des équipements de protection sur chantier."},
-  {tag:"Lean & automatisation",t:"Outils internes de pilotage",m:"Airbus Defence and Space · 2024–2026",p:"Automatisations et outils pour supprimer les lourdeurs administratives et fluidifier le pilotage des projets d'innovation."},
-  {medal:2,tag:"Concept · 2e au concours national",t:"Plateforme RH « ikigai + IA »",m:"Prix de l'innovation EPSI-WIS · 2022",p:"Recommande des métiers, des offres et des formations à partir des compétences et des envies de chacun."},
-  {medal:3,tag:"Concept · 3e au concours national",t:"Application d'aide à la mémoire",m:"Prix de l'innovation EPSI-WIS · 2021",p:"Rappels personnalisés, exercices cognitifs et gamification pour les personnes atteintes de troubles de la mémoire."},
-  {medal:2,tag:"Concept · 2e au concours national",t:"Estimateur solaire par image satellite",m:"Prix de l'innovation EPSI-WIS · 2020",p:"Mesure du toit par traitement d'image, estimation de production, coût et artisans agréés pour les aides de l'État."}
+  {big:1,u:"https://www.nafems.org/events/nafems/2023/multiphysics-conference-2023/",
+   fr:{tag:"Publication scientifique",t:"Modèle hybride multiphysique et IA pour la gestion thermique des piles à hydrogène",m:"NAFEMS International Multiphysics Conference · nov. 2023",p:"Combiner la simulation physique et l'apprentissage automatique pour modéliser plus vite le comportement thermique d'une pile à combustible.",l:"Voir la conférence"},
+   en:{tag:"Scientific paper",t:"A hybrid multiphysics and AI model for hydrogen fuel cell thermal management",m:"NAFEMS International Multiphysics Conference · Nov 2023",p:"Combining physics simulation and machine learning to model a fuel cell's thermal behaviour faster.",l:"See the conference"}},
+  {u:"https://www.lemonde.fr/blog/binaire/2025/07/04/2025-lannee-de-lintelligence-artificielle-en-france/",
+   fr:{tag:"Tribune",t:"2025 : l'année de l'intelligence artificielle en France ?",m:"Le Monde, blog Binaire · juil. 2025",p:"Regard sur la place de la France dans la course à l'IA.",l:"Lire l'article"},
+   en:{tag:"Op-ed",t:"2025: the year of artificial intelligence in France?",m:"Le Monde, Binaire blog · Jul 2025",p:"A look at France's place in the AI race.",l:"Read the article (in French)"}},
+  {u:"https://www.lemonde.fr/blog/binaire/2023/10/27/une-intelligence-artificielle-a-la-tete-dun-pays-science-fiction-ou-realite-future/",
+   fr:{tag:"Tribune",t:"Une IA à la tête d'un pays : science-fiction ou réalité future ?",m:"Le Monde, blog Binaire · oct. 2023",p:"Une réflexion prospective sur l'IA et la décision publique.",l:"Lire l'article"},
+   en:{tag:"Op-ed",t:"An AI running a country: science fiction or future reality?",m:"Le Monde, Binaire blog · Oct 2023",p:"A forward-looking reflection on AI and public decision-making.",l:"Read the article (in French)"}},
+  {fr:{tag:"Prototype IA",t:"Détection des EPI en temps réel",m:"Mediamap · 2021",p:"Vision par ordinateur qui vérifie par caméra le port des équipements de protection sur chantier."},
+   en:{tag:"AI prototype",t:"Real-time PPE detection",m:"Mediamap · 2021",p:"Computer vision that checks, by camera, that workers wear their protective equipment on site."}},
+  {fr:{tag:"Lean & automatisation",t:"Outils internes de pilotage",m:"Airbus Defence and Space · 2024–2026",p:"Automatisations et outils pour supprimer les lourdeurs administratives et fluidifier le pilotage des projets d'innovation."},
+   en:{tag:"Lean & automation",t:"Internal steering tools",m:"Airbus Defence and Space · 2024–2026",p:"Automations and tools that cut administrative overhead and streamline the steering of innovation projects."}},
+  {medal:2,fr:{tag:"Concept · 2e au concours national",t:"Plateforme RH « ikigai + IA »",m:"Prix de l'innovation EPSI-WIS · 2022",p:"Recommande des métiers, des offres et des formations à partir des compétences et des envies de chacun."},
+   en:{tag:"Concept · 2nd in national competition",t:"“Ikigai + AI” HR platform",m:"EPSI-WIS innovation prize · 2022",p:"Recommends jobs, openings and training based on each person's skills and aspirations."}},
+  {medal:3,fr:{tag:"Concept · 3e au concours national",t:"Application d'aide à la mémoire",m:"Prix de l'innovation EPSI-WIS · 2021",p:"Rappels personnalisés, exercices cognitifs et gamification pour les personnes atteintes de troubles de la mémoire."},
+   en:{tag:"Concept · 3rd in national competition",t:"Memory support app",m:"EPSI-WIS innovation prize · 2021",p:"Personalised reminders, cognitive exercises and gamification for people living with memory loss."}},
+  {medal:2,fr:{tag:"Concept · 2e au concours national",t:"Estimateur solaire par image satellite",m:"Prix de l'innovation EPSI-WIS · 2020",p:"Mesure du toit par traitement d'image, estimation de production, coût et artisans agréés pour les aides de l'État."},
+   en:{tag:"Concept · 2nd in national competition",t:"Solar estimator from satellite imagery",m:"EPSI-WIS innovation prize · 2020",p:"Measures the roof through image processing, estimates output and cost, and suggests certified installers eligible for state grants."}}
 ];
-const medal=n=>{const c=n===2?['#e9ecf1','#9aa3b2','#5f6878']:['#f3c9a0','#c8783f','#7d4520'];return `<svg class="medal" viewBox="0 0 40 52" role="img" aria-label="Médaille, ${n}e place"><path d="M10 0h8l6 18h-8z" fill="#2337ff"/><path d="M30 0h-8l-6 18h8z" fill="#ff5a1f"/><circle cx="20" cy="34" r="16" fill="${c[1]}"/><circle cx="20" cy="34" r="12" fill="${c[0]}" stroke="${c[2]}" stroke-width="1.5"/><text x="20" y="39.5" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="15" fill="${c[2]}">${n}</text></svg>`};
-document.getElementById('work').innerHTML=work.map(w=>`<article class="card${w.big?' big':''}${w.medal?' won':''}">${w.medal?medal(w.medal):''}<span class="tag">${w.tag}</span><h3>${w.t}</h3><span class="meta">${w.m}</span><p>${w.p}</p>${w.u?`<a href="${w.u}">${w.l} →</a>`:''}</article>`).join('');
+const medal=n=>{const c=n===2?['#e9ecf1','#9aa3b2','#5f6878']:['#f3c9a0','#c8783f','#7d4520'];const lab=t(`Médaille, ${n}e place`,`Medal, ${n===2?'2nd':'3rd'} place`);return `<svg class="medal" viewBox="0 0 40 52" role="img" aria-label="${lab}"><path d="M10 0h8l6 18h-8z" fill="#2337ff"/><path d="M30 0h-8l-6 18h8z" fill="#ff5a1f"/><circle cx="20" cy="34" r="16" fill="${c[1]}"/><circle cx="20" cy="34" r="12" fill="${c[0]}" stroke="${c[2]}" stroke-width="1.5"/><text x="20" y="39.5" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="15" fill="${c[2]}">${n}</text></svg>`};
+const renderWork=()=>{document.getElementById('work').innerHTML=work.map(w=>{const c=w[lang];return `<article class="card${w.big?' big':''}${w.medal?' won':''}">${w.medal?medal(w.medal):''}<span class="tag">${esc(c.tag)}</span><h3>${esc(c.t)}</h3><span class="meta">${esc(c.m)}</span><p>${esc(c.p)}</p>${w.u?`<a href="${w.u}" lang="fr">${esc(c.l)} →</a>`:''}</article>`}).join('')};
 
 const awards=[
-  ["avr. 2023","Champion européen en OSINT","European Cybercup, FIC · équipe FOr3nS0C"],
-  ["nov. 2022","Vainqueur du CTF international Airbus","Airbus × Root-Me Pro"]
+  [["avr. 2023","Champion européen en OSINT","European Cybercup, FIC · équipe FOr3nS0C"],["Apr 2023","European OSINT champion","European Cybercup, FIC · team FOr3nS0C"]],
+  [["nov. 2022","Vainqueur du CTF international Airbus","Airbus × Root-Me Pro"],["Nov 2022","Winner, Airbus international CTF","Airbus × Root-Me Pro"]]
 ];
-document.getElementById('awards').innerHTML=awards.map(a=>`<div class="aw"><span class="yr2">${a[0]}</span><div><div class="t">${a[1]}</div><div class="by">${a[2]}</div></div></div>`).join('');
-
+const renderAwards=()=>{document.getElementById('awards').innerHTML=awards.map(x=>{const a=L2(x);return `<div class="aw"><span class="yr2">${esc(a[0])}</span><div><div class="t">${esc(a[1])}</div><div class="by">${esc(a[2])}</div></div></div>`}).join('')};
 
 const clk=document.getElementById('clk');
-const tick=()=>{try{clk.textContent=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).format(new Date())}catch(e){}};
-tick();setInterval(tick,30000);
+const tick=()=>{try{clk.textContent=new Intl.DateTimeFormat(lang==='en'?'en-GB':'fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).format(new Date())}catch(e){}};
+setInterval(tick,30000);
+
+const lb=document.getElementById('lang-btn');
+const setLang=l=>{
+  lang=l;root.lang=l;
+  nodes.forEach((n,i)=>{n.innerHTML=l==="en"?EN[+n.dataset.i]:FR[i]});
+  lb.textContent=l==='en'?'FR':'EN';
+  lb.setAttribute('aria-label',l==='en'?'Passer le site en français':'Switch the site to English');
+  document.querySelector('nav').setAttribute('aria-label',t('Navigation principale','Main navigation'));
+  document.querySelector('.fig').setAttribute('aria-label',t("Trajectoire de carrière de 2021 à aujourd'hui, de Mediamap à Accenture, en montée continue vers un prochain cap","Career path from 2021 to today, from Mediamap to Accenture, climbing steadily towards what's next"));
+  document.querySelector('.tr .tabs').setAttribute('aria-label',t('Langage','Language'));
+  document.title='Jason Richard';
+  draw();renderTr();renderWork();renderAwards();tick();
+};
+lb.addEventListener('click',()=>{setLang(lang==='en'?'fr':'en');store.set('jr-lang',lang)});
+
+const tb=document.getElementById('theme-btn');
+const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+const isDark=()=>{const v=root.getAttribute('data-theme');return v?v==='dark':!!(mq&&mq.matches)};
+const sun='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>';
+const moon='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>';
+const paintTheme=()=>{const d=isDark();tb.innerHTML=d?sun:moon;tb.setAttribute('aria-label',d?t('Passer en mode clair','Switch to light mode'):t('Passer en mode sombre','Switch to dark mode'))};
+const saved=store.get('jr-theme');if(saved)root.setAttribute('data-theme',saved);
+tb.addEventListener('click',()=>{const v=isDark()?'light':'dark';root.setAttribute('data-theme',v);store.set('jr-theme',v);paintTheme();draw()});
+if(mq&&mq.addEventListener)mq.addEventListener('change',()=>{paintTheme()});
+const tob=new MutationObserver(paintTheme);tob.observe(root,{attributes:true,attributeFilter:['data-theme']});
+
+setLang(lang);paintTheme();
 }
 </script>
 </body>
