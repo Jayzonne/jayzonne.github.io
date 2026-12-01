@@ -133,6 +133,40 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;m
 .ib:hover{border-color:var(--ink)}
 .ib:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 @media(max-width:400px){nav a.l.opt3{display:none}}
+.win{border:2px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--bg);margin-top:clamp(26px,3.5vw,44px)}
+.win-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:2px solid var(--ink)}
+.win-bar button{min-height:58px;padding:10px 16px;border:0;background:var(--bg);color:var(--ink);font:700 16px Archivo,sans-serif;font-stretch:112%;cursor:pointer}
+.win-bar button+button{border-left:2px solid var(--ink)}
+.win-bar button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.win-bar button:hover{color:var(--blue)}
+.win-bar button[aria-selected=true]:hover{color:var(--bg)}
+.win-bar button:focus-visible{outline:3px solid var(--hot);outline-offset:-5px}
+.pane[hidden]{display:none!important}
+.pane{padding:clamp(20px,3.4vw,44px)}
+.pane .work{margin-top:14px}
+.pane .card.big{grid-column:1/-1}
+.work.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pane .card.big p{max-width:70ch}
+.pane .card.big .links a{color:var(--hot)}
+.pro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px)}
+.ptag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--hot);color:#fff;margin-bottom:12px}
+.pt{font-size:clamp(24px,2.8vw,36px);line-height:1.12;margin-bottom:8px}
+.pm{color:var(--mute);font-size:15px}
+.pane h4{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:750;font-size:17px;margin:22px 0 6px}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.kw span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+.plink{display:inline-block;margin-top:18px;font-weight:600;color:var(--blue)}
+.pro-side{background:var(--soft);border-radius:16px;padding:clamp(18px,2.4vw,28px);align-self:start}
+.pro-side h4{margin-top:0}
+.pro-side .tick{gap:10px}
+.pro-side li{font-size:15.5px}
+h4.grp{font-size:15px;color:var(--mute);font-weight:600;font-family:Inter,sans-serif;margin:30px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h4.grp:first-child{margin-top:0}
+.card .links{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.card .links a{margin:0;padding:0}
+@media(max-width:600px){.work.n2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.pro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.win-bar button{font-size:14.5px;min-height:54px;padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -262,7 +296,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;m
 
 <section class="band" id="realisations" style="background:var(--soft)"><div class="wrap">
   <h2 class="d" data-i="64">Réalisations &amp; écrits</h2>
-  <div class="work" id="work"></div>
+  <div class="win" id="win"></div>
 
   <div class="creds">
   <div><h3 data-i="65">Distinctions</h3><div id="awards"></div></div>
@@ -384,29 +418,66 @@ const renderTr=()=>{
 };
 be.addEventListener('click',()=>{side=0;renderTr()});bd.addEventListener('click',()=>{side=1;renderTr()});
 
-const work=[
-  {big:1,u:"https://www.nafems.org/events/nafems/2023/multiphysics-conference-2023/",
-   fr:{tag:"Publication scientifique",t:"Modèle hybride multiphysique et IA pour la gestion thermique des piles à hydrogène",m:"NAFEMS International Multiphysics Conference · nov. 2023",p:"Combiner la simulation physique et l'apprentissage automatique pour modéliser plus vite le comportement thermique d'une pile à combustible.",l:"Voir la conférence"},
-   en:{tag:"Scientific paper",t:"A hybrid multiphysics and AI model for hydrogen fuel cell thermal management",m:"NAFEMS International Multiphysics Conference · Nov 2023",p:"Combining physics simulation and machine learning to model a fuel cell's thermal behaviour faster.",l:"See the conference"}},
-  {u:"https://www.lemonde.fr/blog/binaire/2025/07/04/2025-lannee-de-lintelligence-artificielle-en-france/",
-   fr:{tag:"Tribune",t:"2025 : l'année de l'intelligence artificielle en France ?",m:"Le Monde, blog Binaire · juil. 2025",p:"Regard sur la place de la France dans la course à l'IA.",l:"Lire l'article"},
-   en:{tag:"Op-ed",t:"2025: the year of artificial intelligence in France?",m:"Le Monde, Binaire blog · Jul 2025",p:"A look at France's place in the AI race.",l:"Read the article (in French)"}},
-  {u:"https://www.lemonde.fr/blog/binaire/2023/10/27/une-intelligence-artificielle-a-la-tete-dun-pays-science-fiction-ou-realite-future/",
-   fr:{tag:"Tribune",t:"Une IA à la tête d'un pays : science-fiction ou réalité future ?",m:"Le Monde, blog Binaire · oct. 2023",p:"Une réflexion prospective sur l'IA et la décision publique.",l:"Lire l'article"},
-   en:{tag:"Op-ed",t:"An AI running a country: science fiction or future reality?",m:"Le Monde, Binaire blog · Oct 2023",p:"A forward-looking reflection on AI and public decision-making.",l:"Read the article (in French)"}},
-  {fr:{tag:"Prototype IA",t:"Détection des EPI en temps réel",m:"Mediamap · 2021",p:"Vision par ordinateur qui vérifie par caméra le port des équipements de protection sur chantier."},
-   en:{tag:"AI prototype",t:"Real-time PPE detection",m:"Mediamap · 2021",p:"Computer vision that checks, by camera, that workers wear their protective equipment on site."}},
-  {fr:{tag:"Lean & automatisation",t:"Outils internes de pilotage",m:"Airbus Defence and Space · 2024–2026",p:"Automatisations et outils pour supprimer les lourdeurs administratives et fluidifier le pilotage des projets d'innovation."},
-   en:{tag:"Lean & automation",t:"Internal steering tools",m:"Airbus Defence and Space · 2024–2026",p:"Automations and tools that cut administrative overhead and streamline the steering of innovation projects."}},
-  {medal:2,fr:{tag:"Concept · 2e au concours national",t:"Plateforme RH « ikigai + IA »",m:"Prix de l'innovation EPSI-WIS · 2022",p:"Recommande des métiers, des offres et des formations à partir des compétences et des envies de chacun."},
-   en:{tag:"Concept · 2nd in national competition",t:"“Ikigai + AI” HR platform",m:"EPSI-WIS innovation prize · 2022",p:"Recommends jobs, openings and training based on each person's skills and aspirations."}},
-  {medal:3,fr:{tag:"Concept · 3e au concours national",t:"Application d'aide à la mémoire",m:"Prix de l'innovation EPSI-WIS · 2021",p:"Rappels personnalisés, exercices cognitifs et gamification pour les personnes atteintes de troubles de la mémoire."},
-   en:{tag:"Concept · 3rd in national competition",t:"Memory support app",m:"EPSI-WIS innovation prize · 2021",p:"Personalised reminders, cognitive exercises and gamification for people living with memory loss."}},
-  {medal:2,fr:{tag:"Concept · 2e au concours national",t:"Estimateur solaire par image satellite",m:"Prix de l'innovation EPSI-WIS · 2020",p:"Mesure du toit par traitement d'image, estimation de production, coût et artisans agréés pour les aides de l'État."},
-   en:{tag:"Concept · 2nd in national competition",t:"Solar estimator from satellite imagery",m:"EPSI-WIS innovation prize · 2020",p:"Measures the roof through image processing, estimates output and cost, and suggests certified installers eligible for state grants."}}
+const pro={
+  fr:{tab:"Réalisation professionnelle",tag:"Airbus · Engineering R&D · 2021–2024",t:"Modèle hybride multiphysique et IA pour la gestion thermique des piles à hydrogène",m:"Présenté à la NAFEMS International Multiphysics Conference · nov. 2023",
+    h1:"Le défi",p1:"Les piles à combustible à hydrogène sont une piste majeure pour l'aviation décarbonée. Leur gestion thermique est critique, et les simulations multiphysiques qui la décrivent sont précises mais lourdes à exécuter.",
+    h2:"L'approche",p2:"Coupler la simulation physique et l'apprentissage automatique dans un même modèle hybride : la physique garantit la cohérence des résultats, l'IA vise à rendre l'exploration plus rapide. Le travail a été présenté à la conférence internationale NAFEMS Multiphysics 2023.",
+    tags:["Hydrogène","Simulation multiphysique","Machine learning","R&D appliquée","Industrialisation"],l:"Voir la conférence NAFEMS",
+    mh:"Mon quotidien chez Airbus",miss:["Recueillir les besoins avec les experts propulsion et transformer leurs irritants en cas d'usage IA et data","Cadrer et prioriser les cas d'usage selon l'impact, la faisabilité et la maturité technologique","Contribuer aux feuilles de route technologiques et formuler des recommandations","Faire de la veille scientifique, explorer et évaluer de nouvelles approches","Concevoir, développer et prototyper des solutions IA, machine learning et data science","Accompagner leur validation et leur mise en production en environnement industriel","Coordonner experts métier, ingénieurs et data scientists, et présenter les résultats aux décideurs","Diffuser les méthodes : documentation, transfert de connaissances, culture de l'innovation"]},
+  en:{tab:"Professional work",tag:"Airbus · Engineering R&D · 2021–2024",t:"A hybrid multiphysics and AI model for hydrogen fuel cell thermal management",m:"Presented at the NAFEMS International Multiphysics Conference · Nov 2023",
+    h1:"The challenge",p1:"Hydrogen fuel cells are a major path towards decarbonised aviation. Their thermal management is critical, and the multiphysics simulations that describe it are accurate but heavy to run.",
+    h2:"The approach",p2:"Coupling physics simulation and machine learning in a single hybrid model: physics keeps the results consistent, AI aims to make exploration faster. The work was presented at the NAFEMS International Multiphysics Conference 2023.",
+    tags:["Hydrogen","Multiphysics simulation","Machine learning","Applied R&D","Industrialisation"],l:"See the NAFEMS conference",
+    mh:"My day-to-day at Airbus",miss:["Gathering needs with propulsion experts and turning their pain points into AI and data use cases","Scoping and prioritising use cases by impact, feasibility and technology maturity","Contributing to technology roadmaps and making recommendations","Running scientific scouting, exploring and evaluating new approaches","Designing, developing and prototyping AI, machine learning and data science solutions","Supporting their validation and production deployment in an industrial environment","Coordinating domain experts, engineers and data scientists, and presenting results to decision-makers","Spreading methods: documentation, knowledge transfer, innovation culture"]},
+  u:"https://www.nafems.org/events/nafems/2023/multiphysics-conference-2023/"
+};
+const GH='https://github.com/Jayzonne/';
+const perso=[
+  {g:["Projets & outils","Projects & tools"],items:[
+    {big:1,links:[["Ouvrir l'outil","Open the tool","https://jayzonne.github.io/Phasmo-Zero/"],["Code","Code",GH+"Phasmo-Zero"]],
+     fr:{tag:"Outil web · 12 langues",t:"Phasmo Zero",m:"Projet perso · 2026",p:"Un journal d'enquête pour le jeu Phasmophobia, pensé pour les parties sans indices. On répond par oui ou non à ce que fait le fantôme, et l'outil élimine automatiquement les 30 possibilités impossibles. Environ 80 signes de comportement, des tests suggérés selon les fantômes restants, et une interface en 12 langues."},
+     en:{tag:"Web tool · 12 languages",t:"Phasmo Zero",m:"Side project · 2026",p:"An investigation journal for the game Phasmophobia, built for no-evidence games. You answer yes or no to what the ghost does, and the tool automatically rules out the impossible ones among 30. About 80 behaviour signs, tests suggested for the remaining ghosts, and an interface in 12 languages."}},
+    {links:[["Voir le code","See the code",GH+"Bienici-deals"]],
+     fr:{tag:"Extension Chrome",t:"Bienici-Deals",m:"Projet perso · 2026",p:"Repère les annonces immobilières sous le prix du marché sur Bien'ici. Calcule une médiane du prix au m² sur la recherche, puis colore chaque annonce en vert, jaune ou rouge. Tout tourne localement dans le navigateur."},
+     en:{tag:"Chrome extension",t:"Bienici-Deals",m:"Side project · 2026",p:"Spots property listings below market price on Bien'ici. It computes a median price per m² across the search, then colours each listing green, yellow or red. Everything runs locally in the browser."}},
+    {links:[["Voir le code","See the code",GH+"MassMailingAppscript"]],
+     fr:{tag:"Automatisation · Google Workspace",t:"Moteur d'e-mailing personnalisé",m:"Projet perso · 2026",p:"Envoi d'e-mails personnalisés à grande échelle depuis Google Sheets, avec modèles Google Docs, validation, limitation de débit anti-spam, mode test et suivi des envois ligne par ligne."},
+     en:{tag:"Automation · Google Workspace",t:"Personalised mailing engine",m:"Side project · 2026",p:"Sends personalised emails at scale from Google Sheets, with Google Docs templates, validation, anti-spam throttling, a test mode and per-row delivery tracking."}},
+    {links:[["Voir le code","See the code",GH+"Google-Sheets-to-Slides-Generator"]],
+     fr:{tag:"Automatisation · Google Workspace",t:"Générateur Sheets → Slides",m:"Projet perso · 2026",p:"Crée automatiquement une présentation Google Slides à partir d'un tableau : une diapositive par ligne cochée, à partir d'un modèle et de balises remplacées par les données."},
+     en:{tag:"Automation · Google Workspace",t:"Sheets → Slides generator",m:"Side project · 2026",p:"Automatically builds a Google Slides deck from a spreadsheet: one slide per ticked row, from a template whose placeholders are filled with the data."}}
+  ]},
+  {g:["Écrits","Writing"],items:[
+    {links:[["Lire l'article","Read the article (in French)","https://www.lemonde.fr/blog/binaire/2025/07/04/2025-lannee-de-lintelligence-artificielle-en-france/"]],
+     fr:{tag:"Tribune",t:"2025 : l'année de l'intelligence artificielle en France ?",m:"Le Monde, blog Binaire · juil. 2025",p:"Regard sur la place de la France dans la course à l'IA."},
+     en:{tag:"Op-ed",t:"2025: the year of artificial intelligence in France?",m:"Le Monde, Binaire blog · Jul 2025",p:"A look at France's place in the AI race."}},
+    {links:[["Lire l'article","Read the article (in French)","https://www.lemonde.fr/blog/binaire/2023/10/27/une-intelligence-artificielle-a-la-tete-dun-pays-science-fiction-ou-realite-future/"]],
+     fr:{tag:"Tribune",t:"Une IA à la tête d'un pays : science-fiction ou réalité future ?",m:"Le Monde, blog Binaire · oct. 2023",p:"Une réflexion prospective sur l'IA et la décision publique."},
+     en:{tag:"Op-ed",t:"An AI running a country: science fiction or future reality?",m:"Le Monde, Binaire blog · Oct 2023",p:"A forward-looking reflection on AI and public decision-making."}}
+  ]},
+  {g:["Concours d'innovation","Innovation competitions"],items:[
+    {medal:2,fr:{tag:"Concept · 2e au concours national",t:"Plateforme RH « ikigai + IA »",m:"Prix de l'innovation EPSI-WIS · 2022",p:"Recommande des métiers, des offres et des formations à partir des compétences et des envies de chacun."},
+     en:{tag:"Concept · 2nd in national competition",t:"“Ikigai + AI” HR platform",m:"EPSI-WIS innovation prize · 2022",p:"Recommends jobs, openings and training based on each person's skills and aspirations."}},
+    {medal:3,links:[["Voir le code","See the code",GH+"Memories"]],
+     fr:{tag:"Concept · 3e au concours national",t:"Memories, application d'aide à la mémoire",m:"Prix de l'innovation EPSI-WIS · 2021",p:"Rappels personnalisés, exercices cognitifs inspirés des ateliers thérapeutiques et gamification pour les personnes atteintes de troubles de la mémoire."},
+     en:{tag:"Concept · 3rd in national competition",t:"Memories, a memory support app",m:"EPSI-WIS innovation prize · 2021",p:"Personalised reminders, cognitive exercises inspired by therapy workshops, and gamification for people living with memory loss."}},
+    {medal:2,links:[["Voir le code","See the code",GH+"Heolios"]],
+     fr:{tag:"Concept · 2e au concours national",t:"Heolios, estimateur solaire",m:"Prix de l'innovation EPSI-WIS · 2020",p:"Mesure le toit sur image satellite, estime production, coût et gains annuels selon la région, et oriente vers des artisans agréés pour les aides de l'État."},
+     en:{tag:"Concept · 2nd in national competition",t:"Heolios, solar estimator",m:"EPSI-WIS innovation prize · 2020",p:"Measures the roof from satellite imagery, estimates output, cost and yearly gains by region, and points to certified installers eligible for state grants."}}
+  ]}
 ];
+let tab=0;
 const medal=n=>{const c=n===2?['#e9ecf1','#9aa3b2','#5f6878']:['#f3c9a0','#c8783f','#7d4520'];const lab=t(`Médaille, ${n}e place`,`Medal, ${n===2?'2nd':'3rd'} place`);return `<svg class="medal" viewBox="0 0 40 52" role="img" aria-label="${lab}"><path d="M10 0h8l6 18h-8z" fill="#2337ff"/><path d="M30 0h-8l-6 18h8z" fill="#ff5a1f"/><circle cx="20" cy="34" r="16" fill="${c[1]}"/><circle cx="20" cy="34" r="12" fill="${c[0]}" stroke="${c[2]}" stroke-width="1.5"/><text x="20" y="39.5" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="15" fill="${c[2]}">${n}</text></svg>`};
-const renderWork=()=>{document.getElementById('work').innerHTML=work.map(w=>{const c=w[lang];return `<article class="card${w.big?' big':''}${w.medal?' won':''}">${w.medal?medal(w.medal):''}<span class="tag">${esc(c.tag)}</span><h3>${esc(c.t)}</h3><span class="meta">${esc(c.m)}</span><p>${esc(c.p)}</p>${w.u?`<a href="${w.u}" lang="fr">${esc(c.l)} →</a>`:''}</article>`}).join('')};
+const card=w=>{const c=w[lang];const ls=(w.links||[]).map(x=>`<a href="${x[2]}">${esc(lang==='en'?x[1]:x[0])} →</a>`).join('');return `<article class="card${w.big?' big':''}${w.medal?' won':''}">${w.medal?medal(w.medal):''}<span class="tag">${esc(c.tag)}</span><h3>${esc(c.t)}</h3><span class="meta">${esc(c.m)}</span><p>${esc(c.p)}</p>${ls?`<div class="links">${ls}</div>`:''}</article>`};
+const renderWork=()=>{
+  const P=pro[lang],tabs=[P.tab,t('Réalisations personnelles','Personal projects')];
+  const bar=`<div class="win-bar" role="tablist" aria-label="${t('Type de réalisation','Type of work')}">${tabs.map((x,i)=>`<button type="button" role="tab" id="tab-${i}" aria-controls="pane-${i}" aria-selected="${tab===i}" tabindex="${tab===i?0:-1}">${esc(x)}</button>`).join('')}</div>`;
+  const p0=`<div class="pane pro" id="pane-0" role="tabpanel" aria-labelledby="tab-0"${tab===0?'':' hidden'}><div class="pro-main"><span class="ptag">${esc(P.tag)}</span><h3 class="pt">${esc(P.t)}</h3><p class="pm">${esc(P.m)}</p><h4>${esc(P.h1)}</h4><p>${esc(P.p1)}</p><h4>${esc(P.h2)}</h4><p>${esc(P.p2)}</p><div class="kw">${P.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><a class="plink" href="${pro.u}">${esc(P.l)} →</a></div><aside class="pro-side"><h4>${esc(P.mh)}</h4><ul class="tick">${P.miss.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></aside></div>`;
+  const p1=`<div class="pane" id="pane-1" role="tabpanel" aria-labelledby="tab-1"${tab===1?'':' hidden'}>${perso.map(g=>`<h4 class="grp">${esc(L2(g.g))}</h4><div class="work n${g.items.length}">${g.items.map(card).join('')}</div>`).join('')}</div>`;
+  const win=document.getElementById('win');win.innerHTML=bar+p0+p1;
+  const bs=[...win.querySelectorAll('[role=tab]')];
+  bs.forEach((b,i)=>{b.addEventListener('click',()=>{tab=i;renderWork();document.getElementById('tab-'+i).focus()});b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();tab=1-tab;renderWork();document.getElementById('tab-'+tab).focus()}})});
+};
 
 const awards=[
   [["avr. 2023","Champion européen en OSINT","European Cybercup, FIC · équipe FOr3nS0C"],["Apr 2023","European OSINT champion","European Cybercup, FIC · team FOr3nS0C"]],
