@@ -145,7 +145,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;m
 .pane{padding:clamp(20px,3.4vw,44px)}
 .pane .work{margin-top:14px}
 .pane .card.big{grid-column:1/-1}
-.work.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.work.n2,.work.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pane .card.big p{max-width:70ch}
 .pane .card.big .links a{color:var(--hot)}
 .pro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px)}
@@ -166,7 +166,7 @@ h4.grp{font-size:15px;color:var(--mute);font-weight:600;font-family:Inter,sans-s
 h4.grp:first-child{margin-top:0}
 .card .links{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:6px 18px}
 .card .links a{margin:0;padding:0}
-@media(max-width:600px){.work.n2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.work.n2,.work.n4{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.pro{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.win-bar button{font-size:14.5px;min-height:54px;padding:8px 10px}}
 .card.hl{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -428,10 +428,22 @@ const renderTr=()=>{
 };
 be.addEventListener('click',()=>{side=0;renderTr()});bd.addEventListener('click',()=>{side=1;renderTr()});
 
+const GH='https://github.com/Jayzonne/';
 const pro={
-  fr:{tab:"Réalisations professionnelles",g:"Projets",mh:"Mon quotidien chez Airbus",miss:["Recueillir les besoins avec les experts propulsion et transformer leurs irritants en cas d'usage IA et data","Cadrer et prioriser les cas d'usage selon l'impact, la faisabilité et la maturité technologique","Contribuer aux feuilles de route technologiques et formuler des recommandations","Faire de la veille scientifique, explorer et évaluer de nouvelles approches","Concevoir, développer et prototyper des solutions IA, machine learning et data science","Accompagner leur validation et leur mise en production en environnement industriel","Coordonner experts métier, ingénieurs et data scientists, et présenter les résultats aux décideurs","Diffuser les méthodes : documentation, transfert de connaissances, culture de l'innovation"]},
-  en:{tab:"Professional work",g:"Projects",mh:"My day-to-day at Airbus",miss:["Gathering needs with propulsion experts and turning their pain points into AI and data use cases","Scoping and prioritising use cases by impact, feasibility and technology maturity","Contributing to technology roadmaps and making recommendations","Running scientific scouting, exploring and evaluating new approaches","Designing, developing and prototyping AI, machine learning and data science solutions","Supporting their validation and production deployment in an industrial environment","Coordinating domain experts, engineers and data scientists, and presenting results to decision-makers","Spreading methods: documentation, knowledge transfer, innovation culture"]},
-  items:[
+  fr:{tab:"Réalisations professionnelles",g:"Projets",mh:"Mon quotidien en R&D chez Airbus",miss:["Recueillir les besoins avec les experts propulsion et transformer leurs irritants en cas d'usage IA et data","Cadrer et prioriser les cas d'usage selon l'impact, la faisabilité et la maturité technologique","Contribuer aux feuilles de route technologiques et formuler des recommandations","Faire de la veille scientifique, explorer et évaluer de nouvelles approches","Concevoir, développer et prototyper des solutions IA, machine learning et data science","Accompagner leur validation et leur mise en production en environnement industriel","Coordonner experts métier, ingénieurs et data scientists, et présenter les résultats aux décideurs","Diffuser les méthodes : documentation, transfert de connaissances, culture de l'innovation"]},
+  en:{tab:"Professional work",g:"Projects",mh:"My day-to-day in R&D at Airbus",miss:["Gathering needs with propulsion experts and turning their pain points into AI and data use cases","Scoping and prioritising use cases by impact, feasibility and technology maturity","Contributing to technology roadmaps and making recommendations","Running scientific scouting, exploring and evaluating new approaches","Designing, developing and prototyping AI, machine learning and data science solutions","Supporting their validation and production deployment in an industrial environment","Coordinating domain experts, engineers and data scientists, and presenting results to decision-makers","Spreading methods: documentation, knowledge transfer, innovation culture"]},
+  groups:[
+   {g:["Pilotage & innovation","Leadership & innovation"],items:[
+    {hl:1,
+     fr:{tag:"Pilotage de projets",t:"Suivi de projets d'innovation, de la technique au business",m:"Airbus Defence and Space · TotalEnergies (Accenture)",stat:"15 projets",statl:"accompagnés techniquement et côté business",p:"Suivi technique des projets avec les experts, et appui business pour les structurer, les prioriser et les faire avancer jusqu'à leur mise en œuvre."},
+     en:{tag:"Project leadership",t:"Steering innovation projects, from tech to business",m:"Airbus Defence and Space · TotalEnergies (Accenture)",stat:"15 projects",statl:"supported on both the technical and business side",p:"Technical follow-up with the experts, and business support to structure, prioritise and move each project through to delivery."}},
+    {links:[["Code e-mailing","Mailing code",GH+"MassMailingAppscript"],["Code slides auto","Slides generator code",GH+"Google-Sheets-to-Slides-Generator"]],
+     fr:{tag:"Automatisation · réduction des coûts",t:"Le kit du responsable innovation",m:"Airbus Defence and Space · outils développés sur mon temps personnel",stat:"10 000+",statl:"entreprises suivies en veille automatisée",p:"Des outils pour réduire le temps passé sur les tâches annexes et le réinvestir dans les projets : présentations générées depuis Excel, veille de scouting automatisée, e-mails personnalisés à grande échelle, comptes rendus de salons générés à partir de notes vocales."},
+     en:{tag:"Automation · cost reduction",t:"The innovation manager's toolkit",m:"Airbus Defence and Space · tools built on my own time",stat:"10,000+",statl:"companies tracked by automated scouting",p:"Tools that cut the time spent on side tasks so it goes back into the projects: decks generated from Excel, automated scouting watch, personalised emails at scale, trade-show reports generated from voice notes."}},
+    {fr:{tag:"Plateforme de scouting",t:"Mise en place de Tower",m:"Scouting d'entreprises",p:"Des modules automatiques de scouting d'entreprises, dans une interface que chaque utilisateur prend en main en quelques minutes."},
+     en:{tag:"Scouting platform",t:"Rolling out Tower",m:"Company scouting",p:"Automated company-scouting modules, in an interface every user can pick up in minutes."}}
+   ]},
+   {g:["IA & data science","AI & data science"],items:[
     {hl:1,
      fr:{tag:"Jumeau numérique IA",t:"Jumeau numérique par PINNs, intégré à Siemens Amesim",m:"Airbus · Engineering R&D propulsion",stat:"14 jours → 2 min",statl:"objectif de temps de prédiction",p:"Des Physics-Informed Neural Networks apprennent le comportement des pièces du moteur en respectant les lois physiques, puis sont intégrés dans Siemens Amesim. De quoi faire tourner un grand nombre de scénarios d'architecture avion au lieu d'un seul."},
      en:{tag:"AI digital twin",t:"A PINN-based digital twin, integrated into Siemens Amesim",m:"Airbus · Propulsion Engineering R&D",stat:"14 days → 2 min",statl:"prediction-time target",p:"Physics-Informed Neural Networks learn how engine parts behave while respecting physical laws, then run inside Siemens Amesim. Enough to explore many aircraft architecture scenarios instead of just one."}},
@@ -439,24 +451,20 @@ const pro={
      en:{tag:"Predictive maintenance",t:"Engine anomaly detection on the A320neo",m:"Airbus · Propulsion Engineering R&D",stat:"3 to 4 flights",statl:"ahead of the official engine alert",p:"When the official engine alert fires, the aircraft is grounded at whichever airport it is in. The model predicts that alert a few flights ahead, so the aircraft can be flown back to Toulouse, with no airport grounding costs and no engineers to send out."}},
     {links:[["Voir la conférence","See the conference","https://www.nafems.org/events/nafems/2023/multiphysics-conference-2023/"]],
      fr:{tag:"Publication scientifique",t:"Modèle hybride multiphysique et IA pour la gestion thermique des piles à hydrogène",m:"NAFEMS International Multiphysics Conference · nov. 2023",p:"Coupler simulation physique et apprentissage automatique pour modéliser plus vite le comportement thermique d'une pile à combustible, piste majeure pour l'aviation décarbonée."},
-     en:{tag:"Scientific paper",t:"A hybrid multiphysics and AI model for hydrogen fuel cell thermal management",m:"NAFEMS International Multiphysics Conference · Nov 2023",p:"Coupling physics simulation and machine learning to model a fuel cell's thermal behaviour faster, a major path towards decarbonised aviation."}}
+     en:{tag:"Scientific paper",t:"A hybrid multiphysics and AI model for hydrogen fuel cell thermal management",m:"NAFEMS International Multiphysics Conference · Nov 2023",p:"Coupling physics simulation and machine learning to model a fuel cell's thermal behaviour faster, a major path towards decarbonised aviation."}},
+    {fr:{tag:"Computer vision · BTP",t:"Données d'entraînement pour l'inspection d'ouvrages par le robot Spot",m:"Mediamap · 2021",p:"Constitution et tri de jeux d'images annotées pour entraîner des modèles de deep learning à repérer l'usure, la corrosion et les fissures dans le béton, pour un projet autour du robot Spot de Boston Dynamics."},
+     en:{tag:"Computer vision · construction",t:"Training data for structural inspection with the Spot robot",m:"Mediamap · 2021",p:"Building and curating annotated image datasets to train deep learning models that spot wear, corrosion and cracks in concrete, for a project around Boston Dynamics' Spot robot."}}
+   ]}
   ]
 };
-const GH='https://github.com/Jayzonne/';
 const perso=[
   {g:["Projets & outils","Projects & tools"],items:[
-    {big:1,links:[["Ouvrir l'outil","Open the tool","https://jayzonne.github.io/Phasmo-Zero/"],["Code","Code",GH+"Phasmo-Zero"]],
+    {hl:1,links:[["Ouvrir l'outil","Open the tool","https://jayzonne.github.io/Phasmo-Zero/"],["Code","Code",GH+"Phasmo-Zero"]],
      fr:{tag:"Outil web · 12 langues",t:"Phasmo Zero",m:"Projet perso · 2026",p:"Un journal d'enquête pour le jeu Phasmophobia, pensé pour les parties sans indices. On répond par oui ou non à ce que fait le fantôme, et l'outil élimine automatiquement les 30 possibilités impossibles. Environ 80 signes de comportement, des tests suggérés selon les fantômes restants, et une interface en 12 langues."},
      en:{tag:"Web tool · 12 languages",t:"Phasmo Zero",m:"Side project · 2026",p:"An investigation journal for the game Phasmophobia, built for no-evidence games. You answer yes or no to what the ghost does, and the tool automatically rules out the impossible ones among 30. About 80 behaviour signs, tests suggested for the remaining ghosts, and an interface in 12 languages."}},
     {links:[["Voir le code","See the code",GH+"Bienici-deals"]],
      fr:{tag:"Extension Chrome",t:"Bienici-Deals",m:"Projet perso · 2026",p:"Repère les annonces immobilières sous le prix du marché sur Bien'ici. Calcule une médiane du prix au m² sur la recherche, puis colore chaque annonce en vert, jaune ou rouge. Tout tourne localement dans le navigateur."},
      en:{tag:"Chrome extension",t:"Bienici-Deals",m:"Side project · 2026",p:"Spots property listings below market price on Bien'ici. It computes a median price per m² across the search, then colours each listing green, yellow or red. Everything runs locally in the browser."}},
-    {links:[["Voir le code","See the code",GH+"MassMailingAppscript"]],
-     fr:{tag:"Automatisation · Google Workspace",t:"Moteur d'e-mailing personnalisé",m:"Projet perso · 2026",p:"Envoi d'e-mails personnalisés à grande échelle depuis Google Sheets, avec modèles Google Docs, validation, limitation de débit anti-spam, mode test et suivi des envois ligne par ligne."},
-     en:{tag:"Automation · Google Workspace",t:"Personalised mailing engine",m:"Side project · 2026",p:"Sends personalised emails at scale from Google Sheets, with Google Docs templates, validation, anti-spam throttling, a test mode and per-row delivery tracking."}},
-    {links:[["Voir le code","See the code",GH+"Google-Sheets-to-Slides-Generator"]],
-     fr:{tag:"Automatisation · Google Workspace",t:"Générateur Sheets → Slides",m:"Projet perso · 2026",p:"Crée automatiquement une présentation Google Slides à partir d'un tableau : une diapositive par ligne cochée, à partir d'un modèle et de balises remplacées par les données."},
-     en:{tag:"Automation · Google Workspace",t:"Sheets → Slides generator",m:"Side project · 2026",p:"Automatically builds a Google Slides deck from a spreadsheet: one slide per ticked row, from a template whose placeholders are filled with the data."}}
   ]},
   {g:["Écrits","Writing"],items:[
     {links:[["Lire l'article","Read the article (in French)","https://www.lemonde.fr/blog/binaire/2025/07/04/2025-lannee-de-lintelligence-artificielle-en-france/"]],
@@ -483,7 +491,7 @@ const card=w=>{const c=w[lang];const ls=(w.links||[]).map(x=>`<a href="${x[2]}">
 const renderWork=()=>{
   const P=pro[lang],tabs=[P.tab,t('Réalisations personnelles','Personal projects')];
   const bar=`<div class="win-bar" role="tablist" aria-label="${t('Type de réalisation','Type of work')}">${tabs.map((x,i)=>`<button type="button" role="tab" id="tab-${i}" aria-controls="pane-${i}" aria-selected="${tab===i}" tabindex="${tab===i?0:-1}">${esc(x)}</button>`).join('')}</div>`;
-  const p0=`<div class="pane" id="pane-0" role="tabpanel" aria-labelledby="tab-0"${tab===0?'':' hidden'}><h4 class="grp">${esc(P.g)}</h4><div class="work n${pro.items.length}">${pro.items.map(card).join('')}</div><h4 class="grp">${esc(P.mh)}</h4><ul class="tick miss">${P.miss.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  const p0=`<div class="pane" id="pane-0" role="tabpanel" aria-labelledby="tab-0"${tab===0?'':' hidden'}>${pro.groups.map(g=>`<h4 class="grp">${esc(L2(g.g))}</h4><div class="work n${g.items.length}">${g.items.map(card).join('')}</div>`).join('')}<h4 class="grp">${esc(P.mh)}</h4><ul class="tick miss">${P.miss.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   const p1=`<div class="pane" id="pane-1" role="tabpanel" aria-labelledby="tab-1"${tab===1?'':' hidden'}>${perso.map(g=>`<h4 class="grp">${esc(L2(g.g))}</h4><div class="work n${g.items.length}">${g.items.map(card).join('')}</div>`).join('')}</div>`;
   const win=document.getElementById('win');win.innerHTML=bar+p0+p1;
   const bs=[...win.querySelectorAll('[role=tab]')];
