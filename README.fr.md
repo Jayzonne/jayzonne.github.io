@@ -7,8 +7,6 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Français</b></p>
 
-Un CV liste des postes. Il montre rarement comment l'un a mené au suivant.
-
 **Ce site raconte mon parcours comme un plan de vol :** les années au sol, la responsabilité en altitude, et le prochain cap au bout de la ligne.
 
 **[Visiter le site](https://jayzonne.github.io/)**

@@ -12,8 +12,6 @@
 
 <p align="center"><b>English</b> · <a href="README.fr.md">Français</a></p>
 
-A CV lists jobs. It rarely shows how one led to the next.
-
 **This site tells my career as a flight path:** the years along the ground, the responsibility as altitude, and the next heading at the end of the line.
 
 **[Visit the site](https://jayzonne.github.io/)**
